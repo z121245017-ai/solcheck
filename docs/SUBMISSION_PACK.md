@@ -36,7 +36,7 @@ https://z121245017-ai.github.io/solcheck/ (live interactive static web app serve
 
 ## Build-in-public X draft
 
-Building SolCheck for Long Tail on Solana. Paste a mint for five plain-English checks before a swap. Our frozen demo shows why CLAUDIA passed and a five-hour-old pool flagged AVOID. Try the web demo or Chrome extension. @coingecko_api @superteam [DEMO LINK]
+Building SolCheck for Long Tail on Solana. Paste a mint for five plain-English checks before a swap. Our frozen demo shows why CLAUDIA passed and a five-hour-old pool flagged AVOID. Try the web demo or Chrome extension. @coingecko_api @superteam https://z121245017-ai.github.io/solcheck/
 
 ## Judge walkthrough
 
