@@ -1,6 +1,6 @@
 # SolCheck · Consumer Apps submission copy
 
-Prepared for the human entrant on 2 December 2026. The Track 3 deadline is **15 December 2026, 23:59:59 UTC** (16 December, 07:59:59 in Beijing). Cash prizes for the first three places are $3,000, $2,000 and $1,250 in Solana USDC. The larger amounts displayed on the listing include API plans. [Official Consumer Apps listing](https://superteam.fun/earn/listing/long-tail-consumer-apps-with-coingecko-data) · [Local copy of the public form fields](../verification/competition_20261202.json)
+Public submission summary (2 December 2026). The Track 3 deadline is **15 December 2026, 23:59:59 UTC** (16 December, 07:59:59 in Beijing). Cash prizes for the first three places are $3,000, $2,000 and $1,250 in Solana USDC. The larger amounts displayed on the listing include API plans. [Official Consumer Apps listing](https://superteam.fun/earn/listing/long-tail-consumer-apps-with-coingecko-data) · [Local copy of the public form fields](../verification/competition_20261202.json)
 
 ## One-line pitch
 
@@ -8,15 +8,15 @@ SolCheck gives you five plain-language checks before a Solana swap, in a Chrome 
 
 ## Live app or demo link
 
-**[PUBLIC WEB DEMO URL]** — publish the contents of `web/` to a static HTTPS host under the entrant’s account, then use the real URL. The offline demo and Chrome build are ready in this delivery. Public repository, hosted video, entrant handles and any X post URL are completed by their owner after publication.
+https://z121245017-ai.github.io/solcheck/ (live interactive static web app served from `web/`). Installable Chrome MV3 Extension ZIP: https://github.com/z121245017-ai/solcheck/releases/download/v1.0.1/solcheck-chrome-mv3-v1.0.1.zip
 
 ## Superteam form
 
 1. **Public GitHub repository**  
-   [PUBLIC GITHUB REPOSITORY URL]
+   https://github.com/z121245017-ai/solcheck
 
 2. **Demo video, up to 3 minutes, public by link**  
-   [PUBLIC YOUTUBE, LOOM OR X VIDEO URL]  
+   https://github.com/z121245017-ai/solcheck/releases/download/v1.0.1/demo_solcheck_1080p.mp4  
    Upload `docs/demo_solcheck_1080p.mp4`. It is a 102-second English-captioned recording of the working product.
 
 3. **Project name and one-line pitch**  
