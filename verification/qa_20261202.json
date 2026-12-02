@@ -1,0 +1,274 @@
+{
+  "startedAt": "2026-12-02T05:18:37.166Z",
+  "viewports": [
+    {
+      "surface": "Web",
+      "width": 1440,
+      "height": 900,
+      "clear": {
+        "width": 1440,
+        "height": 900,
+        "overflow": 0,
+        "clipped": []
+      },
+      "avoid": {
+        "width": 1440,
+        "height": 900,
+        "overflow": 0,
+        "clipped": []
+      },
+      "evidence": {
+        "width": 1440,
+        "height": 900,
+        "overflow": 0,
+        "clipped": []
+      },
+      "settings": {
+        "width": 1440,
+        "height": 900,
+        "overflow": 0,
+        "clipped": []
+      }
+    },
+    {
+      "surface": "Web",
+      "width": 768,
+      "height": 900,
+      "clear": {
+        "width": 768,
+        "height": 900,
+        "overflow": 0,
+        "clipped": []
+      },
+      "avoid": {
+        "width": 768,
+        "height": 900,
+        "overflow": 0,
+        "clipped": []
+      },
+      "evidence": {
+        "width": 768,
+        "height": 900,
+        "overflow": 0,
+        "clipped": []
+      },
+      "settings": {
+        "width": 768,
+        "height": 900,
+        "overflow": 0,
+        "clipped": []
+      }
+    },
+    {
+      "surface": "Web",
+      "width": 390,
+      "height": 844,
+      "clear": {
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "clipped": []
+      },
+      "avoid": {
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "clipped": []
+      },
+      "evidence": {
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "clipped": []
+      },
+      "settings": {
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "clipped": []
+      }
+    },
+    {
+      "surface": "Web",
+      "width": 320,
+      "height": 740,
+      "clear": {
+        "width": 320,
+        "height": 740,
+        "overflow": 0,
+        "clipped": []
+      },
+      "avoid": {
+        "width": 320,
+        "height": 740,
+        "overflow": 0,
+        "clipped": []
+      },
+      "evidence": {
+        "width": 320,
+        "height": 740,
+        "overflow": 0,
+        "clipped": []
+      },
+      "settings": {
+        "width": 320,
+        "height": 740,
+        "overflow": 0,
+        "clipped": []
+      }
+    },
+    {
+      "surface": "Installed MV3 popup document",
+      "width": 400,
+      "height": 600,
+      "clear": {
+        "width": 400,
+        "height": 600,
+        "overflow": 0,
+        "clipped": []
+      },
+      "avoid": {
+        "width": 400,
+        "height": 600,
+        "overflow": 0,
+        "clipped": []
+      },
+      "evidence": {
+        "width": 400,
+        "height": 600,
+        "overflow": 0,
+        "clipped": []
+      },
+      "settings": {
+        "width": 400,
+        "height": 600,
+        "overflow": 0,
+        "clipped": []
+      }
+    }
+  ],
+  "actions": {
+    "snapshotRenderMs": [
+      {
+        "token": "CLAUDIA",
+        "ms": 11
+      },
+      {
+        "token": "BUFFETT",
+        "ms": 17
+      },
+      {
+        "token": "Bonk",
+        "ms": 16
+      },
+      {
+        "token": "SOL",
+        "ms": 16
+      },
+      {
+        "token": "USDC",
+        "ms": 14
+      },
+      {
+        "token": "JUP",
+        "ms": 17
+      }
+    ],
+    "invalidMint": true,
+    "linkedPngCard": true,
+    "downloads": {
+      "json": {
+        "bytes": 7806,
+        "sha256": "b4fd2f54f19dfbfa886559998dd69ecc6c893a81f75de43abeff0a8b7e15c564"
+      },
+      "md": {
+        "bytes": 8809,
+        "sha256": "1de1d149597d7b23a5bf3c5808cc89e1c290d6fe4309a05e2e6625fccf777f9a"
+      },
+      "png": {
+        "bytes": 222264,
+        "sha256": "20326aab4705865c2eb649cf9a7a7296dfb9eaf4f3c585d25100239e45ffe5ed"
+      }
+    },
+    "clipboard": true,
+    "webLocalSettings": "saved, persisted across reload, reset and verified empty",
+    "extensionLocalSettings": "saved, persisted across reload, reset and verified empty",
+    "realPopup": {
+      "contextType": "POPUP",
+      "transport": "Chrome action.openPopup + native DevTools target",
+      "states": [
+        {
+          "width": 400,
+          "height": 600,
+          "overflow": 0,
+          "verdict": "CLEAR",
+          "creditVisible": true,
+          "lastCardBottom": 498.578125
+        },
+        {
+          "width": 400,
+          "height": 600,
+          "overflow": 0,
+          "verdict": "AVOID",
+          "creditVisible": true,
+          "lastCardBottom": 498.578125
+        }
+      ],
+      "currentTabWithoutToolbarGesture": {
+        "mint": "GeGrjnLfeHs5snvTRrVZMcHjtKbceiZ5iLa2m8Uvpump",
+        "message": "Open SolCheck from the browser toolbar on a trading page, or paste its mint."
+      }
+    },
+    "dexBindings": {
+      "scope": "Test-only supplied Tab.url plus captured provider responses; production manifest, real extension UI and worker. Physical toolbar click is a separate browser gesture.",
+      "passed": [
+        {
+          "site": "Jupiter",
+          "returnedMint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+          "renderedToken": "CLAUDIA"
+        },
+        {
+          "site": "Raydium",
+          "returnedMint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+          "renderedToken": "CLAUDIA"
+        },
+        {
+          "site": "Dexscreener",
+          "returnedMint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+          "renderedToken": "CLAUDIA"
+        },
+        {
+          "site": "Birdeye",
+          "returnedMint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+          "renderedToken": "CLAUDIA"
+        },
+        {
+          "site": "pump.fun",
+          "returnedMint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+          "renderedToken": "CLAUDIA"
+        }
+      ]
+    },
+    "delayedRpcExport": {
+      "scope": "Controlled HTTP replay on the web UI, captured PYUSD bodies, refreshed fixture index timestamp and a deliberately delayed largest-accounts response.",
+      "provisional": {
+        "source": "indexed",
+        "value": "85.6866",
+        "pending": [
+          "largest"
+        ]
+      },
+      "complete": {
+        "source": "on-chain",
+        "value": "85.7024",
+        "pending": []
+      },
+      "bothJsonDownloadsVerified": true
+    }
+  },
+  "errors": [],
+  "consoleErrors": [],
+  "chromium": "147.0.7727.15",
+  "outcome": "passed",
+  "finishedAt": "2026-12-02T05:18:45.669Z"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "solcheck-pre-swap",
+  "version": "1.0.1",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "build": "node scripts/build.mjs all",
+    "build:web": "node scripts/build.mjs web",
+    "build:extension": "node scripts/build.mjs extension",
+    "start": "node scripts/serve.mjs",
+    "qa:browser": "node scripts/browser-qa.mjs",
+    "qa:privacy": "node scripts/privacy.mjs",
+    "demo": "node scripts/demo.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "5.3.0",
+    "playwright-core": "1.65.2",
+    "vitest": "4.1.12"
+  }
+}

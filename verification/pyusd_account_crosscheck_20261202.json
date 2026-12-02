@@ -1,0 +1,105 @@
+{
+  "role": "Independent read of the mint and ten nominated token accounts in a single confirmed bank. Account ordering comes from the browser result.",
+  "endpoint": "https://api.mainnet-beta.solana.com",
+  "startedAt": "2026-12-02T05:12:32.963634+00:00",
+  "at": "2026-12-02T05:12:33.459106+00:00",
+  "request": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "getMultipleAccounts",
+    "params": [
+      [
+        "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+        "47od2TPRvqJipfPVWZdyenLEngPw8hC36nDxiLyvGsEP",
+        "73dD1aFEaEWvDrtAWUUBjRKjgzk3ZUtAYAQt9HE2sau",
+        "8DTDRUuohMeKMabZpciHVDV1gwfd3Y74EGta3hY1ckdN",
+        "2zwY48mkxKezb5w3mGZDM5QEje5ibTNf5FA8oaEJAVej",
+        "7RCBfgRgm3pMv42ZzvQNuXydThVatpRcYbcWUNvyMCJN",
+        "9u3nrtuwpWNaM7z1PSSbwW55jMt89QN2SAmMTYq2KM2o",
+        "3fSaBEsRAqS8926VcPth7wGGNN2Wz2ZUssDW4dBVyndP",
+        "6nHCEpGbpFso86gFbackQGJuoJGmHCbxi4JWFqQbTmGH",
+        "96qKK86dMuyGRYmoAGjvcBtF1e5TUJWy2UuUnzmA6ERK",
+        "BACKYv2xKnd8zCnzFpMTDKvCD3LMWdT8YamSmxtmakfa"
+      ],
+      {
+        "encoding": "jsonParsed",
+        "commitment": "confirmed",
+        "minContextSlot": 476446025
+      }
+    ]
+  },
+  "http": 200,
+  "sha256": "c9c24d4777325f088844394cb357863e70b148e801dc2929de09052717106f60",
+  "raw": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476446514},\"value\":[{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"mintCloseAuthority\",\"state\":{\"closeAuthority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\"}},{\"extension\":\"permanentDelegate\",\"state\":{\"delegate\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\"}},{\"extension\":\"transferFeeConfig\",\"state\":{\"newerTransferFee\":{\"epoch\":605,\"maximumFee\":0,\"transferFeeBasisPoints\":0},\"olderTransferFee\":{\"epoch\":605,\"maximumFee\":0,\"transferFeeBasisPoints\":0},\"transferFeeConfigAuthority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\",\"withdrawWithheldAuthority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\",\"withheldAmount\":0}},{\"extension\":\"confidentialTransferMint\",\"state\":{\"auditorElgamalPubkey\":null,\"authority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\",\"autoApproveNewAccounts\":false}},{\"extension\":\"confidentialTransferFeeConfig\",\"state\":{\"authority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\",\"harvestToMintEnabled\":true,\"withdrawWithheldAuthorityElgamalPubkey\":\"HDfmQztzBN2Cc3rkDZuL88SfWw5sSajVMyiz5QaQHFc=\",\"withheldAmount\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==\"}},{\"extension\":\"transferHook\",\"state\":{\"authority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\",\"metadataAddress\":\"2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo\",\"name\":\"PayPal USD\",\"symbol\":\"PYUSD\",\"updateAuthority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\",\"uri\":\"https://token-metadata.paxos.com/pyusd_metadata/prod/solana/pyusd_metadata.json\"}}],\"freezeAuthority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\",\"isInitialized\":true,\"mintAuthority\":\"DRXA1H9SjZPyPCEeuAWpfwk8GqVW6dZsKFAtdfpFwApX\",\"supply\":\"736727705597289\"},\"type\":\"mint\"},\"program\":\"spl-token-2022\",\"space\":866},\"executable\":false,\"lamports\":2078412094,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":18446744073709551615,\"space\":866},{\"data\":{\"parsed\":{\"info\":{\"extensions\":[{\"extension\":\"immutableOwner\"},{\"extension\":\"transferFeeAmount\",\"state\":{\"withheldAmount\":0}},{\"extension\":\"transferHookAccount\",\"state\":{\"transferring\":false}}],\"isNative\":false,\"mint\":\"2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo\",\"owner\":\"5gUuDFHswKi2QMA1qJHf6FEVhNCrHnyAdfWniMaUUPE4\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"393571705253644\",\"decimals\":6,\"uiAmount\":393571705.253644,\"uiAmountString\":\"393571705.253644\"}},\"type\":\"account\"},\"program\":\"spl-token-2022\",\"space\":187},\"executable\":false,\"lamports\":2192400,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":18446744073709551615,\"space\":187},{\"data\":{\"parsed\":{\"info\":{\"extensions\":[{\"extension\":\"immutableOwner\"},{\"extension\":\"transferFeeAmount\",\"state\":{\"withheldAmount\":0}},{\"extension\":\"transferHookAccount\",\"state\":{\"transferring\":false}}],\"isNative\":false,\"mint\":\"2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo\",\"owner\":\"AMohT4QVc7ZrqVVznTFCzmujc4eewapGYYeP5bDMSmDY\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"47550339774787\",\"decimals\":6,\"uiAmount\":47550339.774787,\"uiAmountString\":\"47550339.774787\"}},\"type\":\"account\"},\"program\":\"spl-token-2022\",\"space\":187},\"executable\":false,\"lamports\":2192400,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":18446744073709551615,\"space\":187},{\"data\":{\"parsed\":{\"info\":{\"extensions\":[{\"extension\":\"immutableOwner\"},{\"extension\":\"transferFeeAmount\",\"state\":{\"withheldAmount\":0}},{\"extension\":\"transferHookAccount\",\"state\":{\"transferring\":false}}],\"isNative\":false,\"mint\":\"2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo\",\"owner\":\"4AK83Vf82d1Q1zNsho5RSqHvBgkU7UvrKJCSz2bjdV3m\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"34455887083565\",\"decimals\":6,\"uiAmount\":34455887.083565,\"uiAmountString\":\"34455887.083565\"}},\"type\":\"account\"},\"program\":\"spl-token-2022\",\"space\":187},\"executable\":false,\"lamports\":2192400,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":18446744073709551615,\"space\":187},{\"data\":{\"parsed\":{\"info\":{\"extensions\":[{\"extension\":\"immutableOwner\"},{\"extension\":\"transferFeeAmount\",\"state\":{\"withheldAmount\":0}},{\"extension\":\"transferHookAccount\",\"state\":{\"transferring\":false}}],\"isNative\":false,\"mint\":\"2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo\",\"owner\":\"6GjquP3CKxb9G6RDsDsbMRjvomhzzeDq9twa9mS8AumL\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"30148610314795\",\"decimals\":6,\"uiAmount\":30148610.314795,\"uiAmountString\":\"30148610.314795\"}},\"type\":\"account\"},\"program\":\"spl-token-2022\",\"space\":187},\"executable\":false,\"lamports\":2192400,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":18446744073709551615,\"space\":187},{\"data\":{\"parsed\":{\"info\":{\"extensions\":[{\"extension\":\"immutableOwner\"},{\"extension\":\"transferFeeAmount\",\"state\":{\"withheldAmount\":0}},{\"extension\":\"transferHookAccount\",\"state\":{\"transferring\":false}}],\"isNative\":false,\"mint\":\"2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo\",\"owner\":\"6m68XVvBR4oLCgM7YFgH1VqzzV5vk9UimvmVUvyKw6c2\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"25000101028307\",\"decimals\":6,\"uiAmount\":25000101.028307,\"uiAmountString\":\"25000101.028307\"}},\"type\":\"account\"},\"program\":\"spl-token-2022\",\"space\":187},\"executable\":false,\"lamports\":2192400,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":18446744073709551615,\"space\":187},{\"data\":{\"parsed\":{\"info\":{\"extensions\":[{\"extension\":\"immutableOwner\"},{\"extension\":\"transferFeeAmount\",\"state\":{\"withheldAmount\":0}},{\"extension\":\"transferHookAccount\",\"state\":{\"transferring\":false}}],\"isNative\":false,\"mint\":\"2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo\",\"owner\":\"FCQSFKkw2JPhpG4M18nvGfiNAK6N3gFBmp8pkn4CxYGs\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"24993500000000\",\"decimals\":6,\"uiAmount\":24993500.0,\"uiAmountString\":\"24993500\"}},\"type\":\"account\"},\"program\":\"spl-token-2022\",\"space\":187},\"executable\":false,\"lamports\":2192400,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":18446744073709551615,\"space\":187},{\"data\":{\"parsed\":{\"info\":{\"extensions\":[{\"extension\":\"immutableOwner\"},{\"extension\":\"transferFeeAmount\",\"state\":{\"withheldAmount\":0}},{\"extension\":\"transferHookAccount\",\"state\":{\"transferring\":false}}],\"isNative\":false,\"mint\":\"2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo\",\"owner\":\"HwDX5eJkzPAJ7y7ENrH23HaDGUgB4nXPxG8UsB4cEMGE\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"19999999890000\",\"decimals\":6,\"uiAmount\":19999999.89,\"uiAmountString\":\"19999999.89\"}},\"type\":\"account\"},\"program\":\"spl-token-2022\",\"space\":187},\"executable\":false,\"lamports\":2192400,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":18446744073709551615,\"space\":187},{\"data\":{\"parsed\":{\"info\":{\"extensions\":[{\"extension\":\"immutableOwner\"},{\"extension\":\"transferFeeAmount\",\"state\":{\"withheldAmount\":0}},{\"extension\":\"transferHookAccount\",\"state\":{\"transferring\":false}}],\"isNative\":false,\"mint\":\"2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo\",\"owner\":\"HgTWrWU195u6s4v3JiEjJFCb6J6wxtQh8DAYV63tCx6Q\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"19999999767889\",\"decimals\":6,\"uiAmount\":19999999.767889,\"uiAmountString\":\"19999999.767889\"}},\"type\":\"account\"},\"program\":\"spl-token-2022\",\"space\":187},\"executable\":false,\"lamports\":2192400,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":18446744073709551615,\"space\":187},{\"data\":{\"parsed\":{\"info\":{\"extensions\":[{\"extension\":\"immutableOwner\"},{\"extension\":\"transferFeeAmount\",\"state\":{\"withheldAmount\":0}},{\"extension\":\"transferHookAccount\",\"state\":{\"transferring\":false}}],\"isNative\":false,\"mint\":\"2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo\",\"owner\":\"5stwKMsakQkH3uzN5eQx9LKzq6N8q3DBjXzkHyvudFde\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"19943398302725\",\"decimals\":6,\"uiAmount\":19943398.302725,\"uiAmountString\":\"19943398.302725\"}},\"type\":\"account\"},\"program\":\"spl-token-2022\",\"space\":187},\"executable\":false,\"lamports\":2192400,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":18446744073709551615,\"space\":187},{\"data\":{\"parsed\":{\"info\":{\"extensions\":[{\"extension\":\"immutableOwner\"},{\"extension\":\"transferFeeAmount\",\"state\":{\"withheldAmount\":0}},{\"extension\":\"transferHookAccount\",\"state\":{\"transferring\":false}}],\"isNative\":false,\"mint\":\"2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo\",\"owner\":\"5SybwTvGno6SBApbGinXyLqhnPzs47aaBG4PShyPT8ey\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"15730091955811\",\"decimals\":6,\"uiAmount\":15730091.955811,\"uiAmountString\":\"15730091.955811\"}},\"type\":\"account\"},\"program\":\"spl-token-2022\",\"space\":187},\"executable\":false,\"lamports\":2192400,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":18446744073709551615,\"space\":187}]},\"id\":1}\n",
+  "slot": 476446514,
+  "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+  "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+  "mintAuthority": "DRXA1H9SjZPyPCEeuAWpfwk8GqVW6dZsKFAtdfpFwApX",
+  "freezeAuthority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+  "accounts": [
+    {
+      "address": "47od2TPRvqJipfPVWZdyenLEngPw8hC36nDxiLyvGsEP",
+      "browserAmount": "393571705253644",
+      "referenceAmount": "393571705253644",
+      "equalAtTwoObservations": true
+    },
+    {
+      "address": "73dD1aFEaEWvDrtAWUUBjRKjgzk3ZUtAYAQt9HE2sau",
+      "browserAmount": "47550339774787",
+      "referenceAmount": "47550339774787",
+      "equalAtTwoObservations": true
+    },
+    {
+      "address": "8DTDRUuohMeKMabZpciHVDV1gwfd3Y74EGta3hY1ckdN",
+      "browserAmount": "34455887083565",
+      "referenceAmount": "34455887083565",
+      "equalAtTwoObservations": true
+    },
+    {
+      "address": "2zwY48mkxKezb5w3mGZDM5QEje5ibTNf5FA8oaEJAVej",
+      "browserAmount": "30148610314795",
+      "referenceAmount": "30148610314795",
+      "equalAtTwoObservations": true
+    },
+    {
+      "address": "7RCBfgRgm3pMv42ZzvQNuXydThVatpRcYbcWUNvyMCJN",
+      "browserAmount": "25000101028307",
+      "referenceAmount": "25000101028307",
+      "equalAtTwoObservations": true
+    },
+    {
+      "address": "9u3nrtuwpWNaM7z1PSSbwW55jMt89QN2SAmMTYq2KM2o",
+      "browserAmount": "24993500000000",
+      "referenceAmount": "24993500000000",
+      "equalAtTwoObservations": true
+    },
+    {
+      "address": "3fSaBEsRAqS8926VcPth7wGGNN2Wz2ZUssDW4dBVyndP",
+      "browserAmount": "19999999890000",
+      "referenceAmount": "19999999890000",
+      "equalAtTwoObservations": true
+    },
+    {
+      "address": "6nHCEpGbpFso86gFbackQGJuoJGmHCbxi4JWFqQbTmGH",
+      "browserAmount": "19999999767889",
+      "referenceAmount": "19999999767889",
+      "equalAtTwoObservations": true
+    },
+    {
+      "address": "96qKK86dMuyGRYmoAGjvcBtF1e5TUJWy2UuUnzmA6ERK",
+      "browserAmount": "19943398302725",
+      "referenceAmount": "19943398302725",
+      "equalAtTwoObservations": true
+    },
+    {
+      "address": "BACKYv2xKnd8zCnzFpMTDKvCD3LMWdT8YamSmxtmakfa",
+      "browserAmount": "15730091955811",
+      "referenceAmount": "15730091955811",
+      "equalAtTwoObservations": true
+    }
+  ],
+  "equalBalanceCount": 10,
+  "numerator": "631393633371523",
+  "denominator": "736727705597289",
+  "percent": "85.7024"
+}

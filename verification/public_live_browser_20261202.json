@@ -1,0 +1,736 @@
+[
+  {
+    "surface": "Web",
+    "build": "1.0.1",
+    "archiveSha256": "514d6971fc866c782650629c31e370b199e6916e22b8bfd7690ae3168c771c49",
+    "runtimeSha256": {
+      "web/index.html": "dcc91c1a143a0c9c21b188eb1ce7cb2832584c11cd7c08c20661938a0cc40c9f",
+      "web/app.mjs": "6ba1428ba1d1331e40c8ae614db9630eb0bb396fe28a633f412b2889fadb84a7",
+      "web/data-worker.mjs": "27ebd79e2dee0616f4758b42fac832513a8e24973d1ce279f5c0e3cdd329f98e",
+      "web/export.mjs": "e4da433d6c36339c3c53e2f0404afa147a311276c37d81d06a0da22757cc4b42",
+      "web/png-metadata.mjs": "6fd8b80a8077d96978f8e1c958e5a28f7147ef6522c3c1f824453ad17623e145",
+      "web/style.css": "e291bfdaf5de69bf42174463dfd8dda72522b67579b43b1c896540a59d3954e6",
+      "web/core/address.mjs": "3338c753047cbeba494503a927796025fa766b398fc9b336424d359b38a567d7",
+      "web/core/metrics.mjs": "5fdabd98c65449030e256250fb8b8391f5446e238ccf7825fb6ffb4df68ac44b",
+      "web/core/report.mjs": "15915556a01991e4d820e0407cf2a6d2af267d43a34619aaf03440a758a74203",
+      "web/core/sources.mjs": "a299f296b86a3ff9ee7d482da196041d6a3ec986d468fdca5585cb89d4c0faab"
+    },
+    "network": "Real public HTTPS, zero credentials, no route interception",
+    "issuer": "https://docs.paxos.com/guides/stablecoin/pyusd/mainnet",
+    "mintAbsentFromRawArchive": true,
+    "mainnet": {
+      "endpoint": "https://moltnode.ag/solana",
+      "method": "getGenesisHash",
+      "at": "2026-12-02T05:17:17.178Z",
+      "http": 200,
+      "raw": "{\"jsonrpc\":\"2.0\",\"result\":\"5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d\",\"id\":1}",
+      "sha256": "4c7d22c9fc5f5b5da1bb5c38dcb7cfa3014e7ea0e1334a6220663cebcc2acdf8"
+    },
+    "startedAt": "2026-12-02T05:17:18.251Z",
+    "firstMs": 795,
+    "usableMs": 2482,
+    "finalMs": 2664,
+    "stages": [
+      {
+        "stage": "checking",
+        "ms": 795,
+        "verdict": "AVOID",
+        "top10": "RPC token accounts — 85.7024%"
+      },
+      {
+        "stage": "provisional",
+        "ms": 2482,
+        "verdict": "AVOID",
+        "top10": "RPC token accounts — 85.7024%"
+      },
+      {
+        "stage": "complete",
+        "ms": 2664,
+        "verdict": "AVOID",
+        "top10": "RPC token accounts — 85.7024%"
+      }
+    ],
+    "width": 1440,
+    "height": 900,
+    "cleanSettings": true,
+    "filename": "SolCheck-PYUSD-AVOID.json",
+    "evidence": [
+      "Mint and freeze authority\n\nMint authority — DRXA1H9SjZPyPCEeuAWpfwk8GqVW6dZsKFAtdfpFwApX · confirmed on-chain\n\nhttps://moltnode.ag/solana · getAccountInfo · result.value.data.parsed.info.mintAuthority · slot 476447838\n\nFreeze authority — 2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk · confirmed on-chain\n\nhttps://moltnode.ag/solana · getAccountInfo · result.value.data.parsed.info.freezeAuthority · slot 476447838\n\nToken program — TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\n\nDecimals — 6 · Raw supply — 736727705597289 · RPC slot — 476447838\n\nExtensions — mintCloseAuthority, permanentDelegate, transferFeeConfig, confidentialTransferMint, confidentialTransferFeeConfig, transferHook, metadataPointer, tokenMetadata\n\nPermanent delegates — 2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk · Fee schedules — olderTransferFee 0 bps, newerTransferFee 0 bps",
+      "Top ten balances\n\nRPC token accounts — 85.7024%\n\nhttps://moltnode.ag/solana · getTokenLargestAccounts · result.value[].amount · slot 476447836\n\nhttps://moltnode.ag/solana · getTokenSupply · result.value.amount · slot 476447837\n\nRaw top-account sum / supply — 631393633371523 / 736727705597289\n\nLargest accounts / denominator RPC slots — 476447836 / 476447837\n\nIndexed distribution updated — unavailable\n\nAn account can hold funds for many people. A person can control several accounts."
+    ],
+    "pageErrors": [],
+    "browserConsoleErrors": [],
+    "exportSha256": "b7a939678115b4e951b9253f9e1adee689de8743201928fb95f36f59b80792a3",
+    "verification": {
+      "threeFieldsVerifiedOnChain": true,
+      "exact": {
+        "returnedAccounts": 100,
+        "counted": 10,
+        "numerator": "631393633371523",
+        "denominator": "736727705597289",
+        "recomputedPercent": "85.7024",
+        "largestSlot": 476447836,
+        "denominatorSlot": 476447837
+      }
+    },
+    "report": {
+      "schema": 1,
+      "mode": "Live · public API + RPC",
+      "asOf": "2026-12-02T05:17:20.906Z",
+      "archiveSha256": null,
+      "verdict": "AVOID",
+      "summary": "Its rules allow someone to create more tokens and freeze accounts and move tokens out of accounts.",
+      "cards": [
+        {
+          "id": "control",
+          "title": "Can someone print more or freeze my tokens?",
+          "status": "AVOID",
+          "answer": "Its rules allow someone to create more tokens and freeze accounts and move tokens out of accounts."
+        },
+        {
+          "id": "liquidity",
+          "title": "Could I sell after buying?",
+          "status": "CLEAR",
+          "answer": "The deepest pool found holds $18,842,816 and has traded for 917 days."
+        },
+        {
+          "id": "holders",
+          "title": "Do a few holders own most of it?",
+          "status": "AVOID",
+          "answer": "The 10 largest token accounts hold 85.7% of supply. Exchange and pool accounts can be included."
+        },
+        {
+          "id": "pressure",
+          "title": "Are people rushing to sell?",
+          "status": "AVOID",
+          "answer": "98% of the last hour’s 50 swaps sold this token in the selected pool."
+        },
+        {
+          "id": "identity",
+          "title": "Does this token have a track record?",
+          "status": "CAUTION",
+          "answer": "The address is listed, but the pool count, trading volume or token valuation deserves a closer look."
+        }
+      ],
+      "facts": {
+        "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+        "symbol": "PYUSD",
+        "name": "PayPal USD",
+        "chain": {
+          "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "mintAuthorityKnown": true,
+          "freezeAuthorityKnown": true,
+          "mintAuthority": "DRXA1H9SjZPyPCEeuAWpfwk8GqVW6dZsKFAtdfpFwApX",
+          "freezeAuthority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+          "complete": false,
+          "decimals": 6,
+          "supply": "736727705597289",
+          "fees": [
+            {
+              "schedule": "olderTransferFee",
+              "bps": 0,
+              "epoch": 605
+            },
+            {
+              "schedule": "newerTransferFee",
+              "bps": 0,
+              "epoch": 605
+            }
+          ],
+          "delegates": [
+            "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk"
+          ],
+          "restrictions": [],
+          "unknown": [
+            "confidentialTransferMint",
+            "confidentialTransferFeeConfig",
+            "transferHook"
+          ],
+          "extensions": [
+            "mintCloseAuthority",
+            "permanentDelegate",
+            "transferFeeConfig",
+            "confidentialTransferMint",
+            "confidentialTransferFeeConfig",
+            "transferHook",
+            "metadataPointer",
+            "tokenMetadata"
+          ]
+        },
+        "mintSlot": 476447838,
+        "nonMint": false,
+        "top": {
+          "pct": "85.7024",
+          "numerator": "631393633371523",
+          "denominator": "736727705597289",
+          "count": 10,
+          "basis": "RPC token accounts",
+          "denominatorSource": "supply"
+        },
+        "largestSlot": 476447836,
+        "supplySlot": 476447837,
+        "reserve": 18842815.9939,
+        "fdv": 738503433.247668,
+        "cap": 2341730211.66074,
+        "price": 1.0024102903,
+        "listedId": "paypal-usd",
+        "score": 79.22077922077922,
+        "security": {
+          "mint": null,
+          "freeze": null,
+          "honeypot": "unknown"
+        },
+        "pool": {
+          "address": "9tXiuRRw7kbejLhZXtxDxYs2REe43uH2e7k1kocgdM9B",
+          "name": "PYUSD / USDC",
+          "created": "2024-05-29T03:06:00Z",
+          "quote": false,
+          "venue": "orca"
+        },
+        "ageHours": 22010.189140555554,
+        "pageCount": 20,
+        "depthToFdv": 0.02551486580236491,
+        "capToFdv": 3.1709131010571836,
+        "impact": [
+          {
+            "size": 100,
+            "pct": 0.001061401211275018
+          },
+          {
+            "size": 1000,
+            "pct": 0.010612998294318145
+          }
+        ],
+        "hour": {
+          "buys": 1,
+          "sells": 49,
+          "volume": 8308.7099331649,
+          "share": 98
+        },
+        "day": {
+          "buys": 68,
+          "sells": 1021,
+          "volume": 2270977.62840271,
+          "share": 93.75573921028466
+        },
+        "trades": null
+      },
+      "fieldEvidence": {
+        "mintAuthority": {
+          "kind": "on-chain",
+          "value": "DRXA1H9SjZPyPCEeuAWpfwk8GqVW6dZsKFAtdfpFwApX",
+          "sources": [
+            {
+              "check": "mint",
+              "path": "result.value.data.parsed.info.mintAuthority",
+              "provider": "Solana RPC",
+              "endpoint": "https://moltnode.ag/solana · getAccountInfo",
+              "at": "2026-12-02T05:17:19.312Z",
+              "slot": 476447838,
+              "sha256": "d6087a706fe0245e2fe75e48226126b4d330948a96e1a59ec9ba85bae61fd4f6"
+            }
+          ]
+        },
+        "freezeAuthority": {
+          "kind": "on-chain",
+          "value": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+          "sources": [
+            {
+              "check": "mint",
+              "path": "result.value.data.parsed.info.freezeAuthority",
+              "provider": "Solana RPC",
+              "endpoint": "https://moltnode.ag/solana · getAccountInfo",
+              "at": "2026-12-02T05:17:19.312Z",
+              "slot": 476447838,
+              "sha256": "d6087a706fe0245e2fe75e48226126b4d330948a96e1a59ec9ba85bae61fd4f6"
+            }
+          ]
+        },
+        "top10": {
+          "kind": "on-chain",
+          "value": "85.7024",
+          "sources": [
+            {
+              "check": "largest",
+              "path": "result.value[].amount",
+              "provider": "Solana RPC",
+              "endpoint": "https://moltnode.ag/solana · getTokenLargestAccounts",
+              "at": "2026-12-02T05:17:18.712Z",
+              "slot": 476447836,
+              "sha256": "1bf803d18b0b21d748c4cc3b064662dabeeb5484291d363c1c5b8019385e60be"
+            },
+            {
+              "check": "supply",
+              "path": "result.value.amount",
+              "provider": "Solana RPC",
+              "endpoint": "https://moltnode.ag/solana · getTokenSupply",
+              "at": "2026-12-02T05:17:18.979Z",
+              "slot": 476447837,
+              "sha256": "22a071bd5f7ef4c4847b2db9dd044fd381a48a1d79174fdc4be6bba8d7e2759b"
+            }
+          ]
+        }
+      },
+      "sources": [
+        {
+          "check": "largest",
+          "provider": "Solana RPC",
+          "endpoint": "https://moltnode.ag/solana · getTokenLargestAccounts",
+          "at": "2026-12-02T05:17:18.712Z",
+          "status": 200,
+          "ok": true,
+          "detail": null,
+          "sha256": "1bf803d18b0b21d748c4cc3b064662dabeeb5484291d363c1c5b8019385e60be"
+        },
+        {
+          "check": "supply",
+          "provider": "Solana RPC",
+          "endpoint": "https://moltnode.ag/solana · getTokenSupply",
+          "at": "2026-12-02T05:17:18.979Z",
+          "status": 200,
+          "ok": true,
+          "detail": null,
+          "sha256": "22a071bd5f7ef4c4847b2db9dd044fd381a48a1d79174fdc4be6bba8d7e2759b"
+        },
+        {
+          "check": "token",
+          "provider": "GeckoTerminal",
+          "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+          "at": "2026-12-02T05:17:19.036Z",
+          "status": 200,
+          "ok": true,
+          "detail": null,
+          "sha256": "6d2c825f43285e1a51d4dd8ea9729287210bb5ae65e6db462edcaef0cea4ec9d"
+        },
+        {
+          "check": "info",
+          "provider": "GeckoTerminal",
+          "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo/info",
+          "at": "2026-12-02T05:17:19.098Z",
+          "status": 200,
+          "ok": true,
+          "detail": null,
+          "sha256": "0fe3f33919f5291f0cc7232f13f0a7152be1722dd6163cf072ea34c6c7c2efc3"
+        },
+        {
+          "check": "pools",
+          "provider": "GeckoTerminal",
+          "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo/pools?page=1",
+          "at": "2026-12-02T05:17:19.243Z",
+          "status": 200,
+          "ok": true,
+          "detail": null,
+          "sha256": "a572f5e17da90847c06e29dcd78255a0b3e42d566ee4ba50682eef087af5ee10"
+        },
+        {
+          "check": "mint",
+          "provider": "Solana RPC",
+          "endpoint": "https://api.mainnet-beta.solana.com · getAccountInfo",
+          "at": "2026-12-02T05:17:18.872Z",
+          "status": 403,
+          "ok": false,
+          "detail": "HTTP 403",
+          "sha256": "bc0ea9aca8163841a3ec34f93cd6b34ed82b6a5fa13af6c434c03c9f1c0cc822"
+        },
+        {
+          "check": "mint",
+          "provider": "Solana RPC",
+          "endpoint": "https://moltnode.ag/solana · getAccountInfo",
+          "at": "2026-12-02T05:17:19.312Z",
+          "status": 200,
+          "ok": true,
+          "detail": null,
+          "sha256": "d6087a706fe0245e2fe75e48226126b4d330948a96e1a59ec9ba85bae61fd4f6"
+        },
+        {
+          "check": "trades",
+          "provider": "GeckoTerminal",
+          "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/pools/9tXiuRRw7kbejLhZXtxDxYs2REe43uH2e7k1kocgdM9B/trades",
+          "at": "2026-12-02T05:17:19.244Z",
+          "status": null,
+          "ok": false,
+          "detail": "Timed out",
+          "sha256": null
+        }
+      ],
+      "rawResponses": {
+        "mint": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476447838,\"apiVersion\":\"4.4.0\"},\"value\":{\"lamports\":2078412094,\"data\":{\"program\":\"spl-token-2022\",\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"mintCloseAuthority\",\"state\":{\"closeAuthority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\"}},{\"extension\":\"permanentDelegate\",\"state\":{\"delegate\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\"}},{\"extension\":\"transferFeeConfig\",\"state\":{\"newerTransferFee\":{\"epoch\":605,\"maximumFee\":0,\"transferFeeBasisPoints\":0},\"olderTransferFee\":{\"epoch\":605,\"maximumFee\":0,\"transferFeeBasisPoints\":0},\"transferFeeConfigAuthority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\",\"withdrawWithheldAuthority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\",\"withheldAmount\":0}},{\"extension\":\"confidentialTransferMint\",\"state\":{\"auditorElgamalPubkey\":null,\"authority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\",\"autoApproveNewAccounts\":false}},{\"extension\":\"confidentialTransferFeeConfig\",\"state\":{\"authority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\",\"harvestToMintEnabled\":true,\"withdrawWithheldAuthorityElgamalPubkey\":\"HDfmQztzBN2Cc3rkDZuL88SfWw5sSajVMyiz5QaQHFc=\",\"withheldAmount\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==\"}},{\"extension\":\"transferHook\",\"state\":{\"authority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\",\"metadataAddress\":\"2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo\",\"name\":\"PayPal USD\",\"symbol\":\"PYUSD\",\"updateAuthority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\",\"uri\":\"https://token-metadata.paxos.com/pyusd_metadata/prod/solana/pyusd_metadata.json\"}}],\"freezeAuthority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\",\"isInitialized\":true,\"mintAuthority\":\"DRXA1H9SjZPyPCEeuAWpfwk8GqVW6dZsKFAtdfpFwApX\",\"supply\":\"736727705597289\"},\"type\":\"mint\"},\"space\":866},\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"executable\":false,\"rentEpoch\":18446744073709551615,\"space\":866}},\"id\":1}",
+        "largest": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476447836,\"apiVersion\":\"4.4.0\"},\"value\":[{\"address\":\"47od2TPRvqJipfPVWZdyenLEngPw8hC36nDxiLyvGsEP\",\"uiAmount\":393571705.253644,\"decimals\":6,\"amount\":\"393571705253644\",\"uiAmountString\":\"393571705.253644\"},{\"address\":\"73dD1aFEaEWvDrtAWUUBjRKjgzk3ZUtAYAQt9HE2sau\",\"uiAmount\":47550339.774787,\"decimals\":6,\"amount\":\"47550339774787\",\"uiAmountString\":\"47550339.774787\"},{\"address\":\"8DTDRUuohMeKMabZpciHVDV1gwfd3Y74EGta3hY1ckdN\",\"uiAmount\":34455887.083565,\"decimals\":6,\"amount\":\"34455887083565\",\"uiAmountString\":\"34455887.083565\"},{\"address\":\"2zwY48mkxKezb5w3mGZDM5QEje5ibTNf5FA8oaEJAVej\",\"uiAmount\":30148610.314795,\"decimals\":6,\"amount\":\"30148610314795\",\"uiAmountString\":\"30148610.314795\"},{\"address\":\"7RCBfgRgm3pMv42ZzvQNuXydThVatpRcYbcWUNvyMCJN\",\"uiAmount\":25000101.028307,\"decimals\":6,\"amount\":\"25000101028307\",\"uiAmountString\":\"25000101.028307\"},{\"address\":\"9u3nrtuwpWNaM7z1PSSbwW55jMt89QN2SAmMTYq2KM2o\",\"uiAmount\":24993500.0,\"decimals\":6,\"amount\":\"24993500000000\",\"uiAmountString\":\"24993500\"},{\"address\":\"3fSaBEsRAqS8926VcPth7wGGNN2Wz2ZUssDW4dBVyndP\",\"uiAmount\":19999999.89,\"decimals\":6,\"amount\":\"19999999890000\",\"uiAmountString\":\"19999999.89\"},{\"address\":\"6nHCEpGbpFso86gFbackQGJuoJGmHCbxi4JWFqQbTmGH\",\"uiAmount\":19999999.767889,\"decimals\":6,\"amount\":\"19999999767889\",\"uiAmountString\":\"19999999.767889\"},{\"address\":\"96qKK86dMuyGRYmoAGjvcBtF1e5TUJWy2UuUnzmA6ERK\",\"uiAmount\":19943398.302725,\"decimals\":6,\"amount\":\"19943398302725\",\"uiAmountString\":\"19943398.302725\"},{\"address\":\"BACKYv2xKnd8zCnzFpMTDKvCD3LMWdT8YamSmxtmakfa\",\"uiAmount\":15730091.955811,\"decimals\":6,\"amount\":\"15730091955811\",\"uiAmountString\":\"15730091.955811\"},{\"address\":\"Ffeie177PRngys3SwNH44AYdT9yExm63GAmTXHdmL1k1\",\"uiAmount\":12845213.890578,\"decimals\":6,\"amount\":\"12845213890578\",\"uiAmountString\":\"12845213.890578\"},{\"address\":\"EeF6oBy6AQiBJoRx5xiRNxa6cmpQE3ayVagj28QFZuyg\",\"uiAmount\":10838892.190276,\"decimals\":6,\"amount\":\"10838892190276\",\"uiAmountString\":\"10838892.190276\"},{\"address\":\"85oGgS3uTWsuJFjmQB2ecRbjPZmhUx82AX73Cbhdi24r\",\"uiAmount\":7895357.459966,\"decimals\":6,\"amount\":\"7895357459966\",\"uiAmountString\":\"7895357.459966\"},{\"address\":\"J9btqprqRAp871qt6HVAbkyV8ft2aStFMxLFzmAsbZL2\",\"uiAmount\":7861786.782424,\"decimals\":6,\"amount\":\"7861786782424\",\"uiAmountString\":\"7861786.782424\"},{\"address\":\"5pKfqLJqwmUhAda3m6ubeeyL7xqLCSrG15WrL4NtcFEd\",\"uiAmount\":7666405.752127,\"decimals\":6,\"amount\":\"7666405752127\",\"uiAmountString\":\"7666405.752127\"},{\"address\":\"Ciwav8um9i58KdUaEq3LPJvkJ7eSX4ezVjGoMnjJFz7d\",\"uiAmount\":3135237.86,\"decimals\":6,\"amount\":\"3135237860000\",\"uiAmountString\":\"3135237.86\"},{\"address\":\"5nKiSQdA11qZj14yEXpuxdgcLmYLJVmhS9oHgGo6tPEF\",\"uiAmount\":2879838.5,\"decimals\":6,\"amount\":\"2879838500000\",\"uiAmountString\":\"2879838.5\"},{\"address\":\"GUENeLN1ufX4K5622DbyYoQFhaWxMKoCFycvLSEYsykN\",\"uiAmount\":2876803.667579,\"decimals\":6,\"amount\":\"2876803667579\",\"uiAmountString\":\"2876803.667579\"},{\"address\":\"Gm2itCNPBpBSSrgCA194pmErjwHAFVpvBBFvpdTF5LuJ\",\"uiAmount\":2741929.596443,\"decimals\":6,\"amount\":\"2741929596443\",\"uiAmountString\":\"2741929.596443\"},{\"address\":\"GRqBwhFqUkb3HzS2wyF7aHmKtVWitdZUzXbEsdYn4w1C\",\"uiAmount\":2400000.0,\"decimals\":6,\"amount\":\"2400000000000\",\"uiAmountString\":\"2400000\"},{\"address\":\"BX5wr6MYkRpTrkxe4knfR9dzWntr6dkFQRJPMobDYPnT\",\"uiAmount\":2124198.86987,\"decimals\":6,\"amount\":\"2124198869870\",\"uiAmountString\":\"2124198.86987\"},{\"address\":\"Hm2314S1xCRxHQMXsET8DgGTsoK5WoyrTaRBB9oQVmvG\",\"uiAmount\":2000000.0018,\"decimals\":6,\"amount\":\"2000000001800\",\"uiAmountString\":\"2000000.0018\"},{\"address\":\"BH9gbAECRfpcazp3FoHXsH3XAD8sQ96ENPCWmRGxcwXo\",\"uiAmount\":1967179.293804,\"decimals\":6,\"amount\":\"1967179293804\",\"uiAmountString\":\"1967179.293804\"},{\"address\":\"2wXMMvC5fvJ6wfAiyPEVSvSk1sUP9x4SMJ6LiFxGA3f2\",\"uiAmount\":1936064.122566,\"decimals\":6,\"amount\":\"1936064122566\",\"uiAmountString\":\"1936064.122566\"},{\"address\":\"8r1n7qHJeN9bQ1VJXTRGTaLVSNcwYxf6pvKNeVcVV57S\",\"uiAmount\":1910969.020412,\"decimals\":6,\"amount\":\"1910969020412\",\"uiAmountString\":\"1910969.020412\"},{\"address\":\"oqMgURp9FKNo8nEuUkHfXERkFz17e462pyhqrspThPh\",\"uiAmount\":1909086.320989,\"decimals\":6,\"amount\":\"1909086320989\",\"uiAmountString\":\"1909086.320989\"},{\"address\":\"4Gp7psbULfLRiKU1bH8nNCLibWKqAfSRtnZRZiApxCVU\",\"uiAmount\":1509924.122338,\"decimals\":6,\"amount\":\"1509924122338\",\"uiAmountString\":\"1509924.122338\"},{\"address\":\"2ZEVquaYFk1HFjDstoDw2t6vxPX657UDWxfPhASL4kdb\",\"uiAmount\":1049300.571569,\"decimals\":6,\"amount\":\"1049300571569\",\"uiAmountString\":\"1049300.571569\"},{\"address\":\"D2PMY7JnpvtWrxW4DMKWyEhqa6wCNWkFcaS5qiQW8Krs\",\"uiAmount\":1000000.0,\"decimals\":6,\"amount\":\"1000000000000\",\"uiAmountString\":\"1000000\"},{\"address\":\"H8xWEq8EsUN6ZdvDEMBpthjrdunGctgNGhoJzfqDjj9Z\",\"uiAmount\":999833.684744,\"decimals\":6,\"amount\":\"999833684744\",\"uiAmountString\":\"999833.684744\"},{\"address\":\"bUEEfYSAxZs1UxSLaDdJiTQdvPZv3smeqchTjpnEhE7\",\"uiAmount\":991766.286986,\"decimals\":6,\"amount\":\"991766286986\",\"uiAmountString\":\"991766.286986\"},{\"address\":\"5s4UTDMYj8BX7bvaZTQSKwaHc5ajXeo7zonxCH3ajpk\",\"uiAmount\":985670.260438,\"decimals\":6,\"amount\":\"985670260438\",\"uiAmountString\":\"985670.260438\"},{\"address\":\"GtCuB4s3RkD8X5JcVqkeXzQiEjjTYi6mor5EJRcvyBD\",\"uiAmount\":980004.03,\"decimals\":6,\"amount\":\"980004030000\",\"uiAmountString\":\"980004.03\"},{\"address\":\"GcNhrbymjg9UbD7Ue3w6y5v27TLtw9s6AhWVyZEM1NEP\",\"uiAmount\":901525.470324,\"decimals\":6,\"amount\":\"901525470324\",\"uiAmountString\":\"901525.470324\"},{\"address\":\"AUChu9Bh4TFV3fTXpQa5U9H4j5HmhT3cnJpuUTsWmVHK\",\"uiAmount\":900000.0,\"decimals\":6,\"amount\":\"900000000000\",\"uiAmountString\":\"900000\"},{\"address\":\"EfZAbNFKveQPc8ca3hS2C98nUgK15CHSGZBwYMXKb89b\",\"uiAmount\":900000.0,\"decimals\":6,\"amount\":\"900000000000\",\"uiAmountString\":\"900000\"},{\"address\":\"4LF3i8grZPRbk8d6gXvzRux4rYjGd5AmqrpLLYFpPKKt\",\"uiAmount\":858875.420298,\"decimals\":6,\"amount\":\"858875420298\",\"uiAmountString\":\"858875.420298\"},{\"address\":\"CEU1oVqLF2WFq1ZVFvXDN8zLa3vmJ1uRWGcoFGCTL2mR\",\"uiAmount\":793017.748379,\"decimals\":6,\"amount\":\"793017748379\",\"uiAmountString\":\"793017.748379\"},{\"address\":\"p6JD9tF923K7Zw4NYs4kVxzmXpxf4jkJ1DYZZYrY4Ug\",\"uiAmount\":788093.915921,\"decimals\":6,\"amount\":\"788093915921\",\"uiAmountString\":\"788093.915921\"},{\"address\":\"BzkjqUBaeJv3kYaztWpHc6gyRKJDT2pDog3rvpHGtRp2\",\"uiAmount\":709381.759413,\"decimals\":6,\"amount\":\"709381759413\",\"uiAmountString\":\"709381.759413\"},{\"address\":\"FajfjYRk3F9qpqAozBNgEk8aossPb5LZLyMpdNuVegJ9\",\"uiAmount\":653125.385344,\"decimals\":6,\"amount\":\"653125385344\",\"uiAmountString\":\"653125.385344\"},{\"address\":\"9FfYTDaCmpAtNzHqcXsU9aDSm9dWNTJrrVmnZ732trgR\",\"uiAmount\":650582.983534,\"decimals\":6,\"amount\":\"650582983534\",\"uiAmountString\":\"650582.983534\"},{\"address\":\"DXK4yMpigbTSqv33nJk1tJucXB4E3rDmTXn3yZmiFAXt\",\"uiAmount\":604407.568741,\"decimals\":6,\"amount\":\"604407568741\",\"uiAmountString\":\"604407.568741\"},{\"address\":\"788a7ysGuej6Lurg4NWb1BCFCzaAhj2M8FbAnDtRFjp3\",\"uiAmount\":579971.591004,\"decimals\":6,\"amount\":\"579971591004\",\"uiAmountString\":\"579971.591004\"},{\"address\":\"7itognfKqyag7PSunjivf1mMGcS9omncumNHjxj2jdnk\",\"uiAmount\":505263.032069,\"decimals\":6,\"amount\":\"505263032069\",\"uiAmountString\":\"505263.032069\"},{\"address\":\"4cK18F1HRG3vT9ERjQqeVbF3DgZYebHBLkFi7BdVHJtP\",\"uiAmount\":472530.0,\"decimals\":6,\"amount\":\"472530000000\",\"uiAmountString\":\"472530\"},{\"address\":\"7DEFqR8r2Zs5S9Tvx2fu3MAL5Qg9BiMZ4o4YZH5fHQAg\",\"uiAmount\":469247.253058,\"decimals\":6,\"amount\":\"469247253058\",\"uiAmountString\":\"469247.253058\"},{\"address\":\"6kYYQLKFwWtLJnJxYpQPPp3YWdqpgecon6MPNSYVVNnS\",\"uiAmount\":466573.585761,\"decimals\":6,\"amount\":\"466573585761\",\"uiAmountString\":\"466573.585761\"},{\"address\":\"628auCKeQGahk4JTvE8Rq1HmZnhtXc51W3d8rR5BCXVv\",\"uiAmount\":391041.841276,\"decimals\":6,\"amount\":\"391041841276\",\"uiAmountString\":\"391041.841276\"},{\"address\":\"6o4dLQHgEXeixCe5d8bU8cpPgm1GdVenSCaX5FEdkA4X\",\"uiAmount\":389275.229829,\"decimals\":6,\"amount\":\"389275229829\",\"uiAmountString\":\"389275.229829\"},{\"address\":\"3MVkAh5wn8JXQE2jeQau3vgG6HmB5g2PHfGAZSSjBtPX\",\"uiAmount\":381212.757219,\"decimals\":6,\"amount\":\"381212757219\",\"uiAmountString\":\"381212.757219\"},{\"address\":\"J6onGn41kw63hszVt7B6GsXmZbWHg4ZBMctxXPBDryXC\",\"uiAmount\":372778.800002,\"decimals\":6,\"amount\":\"372778800002\",\"uiAmountString\":\"372778.800002\"},{\"address\":\"DWaNUVZD7ftfACEVnSafzDXiY6oCXEZoxLi8jZ46E9hy\",\"uiAmount\":369231.057041,\"decimals\":6,\"amount\":\"369231057041\",\"uiAmountString\":\"369231.057041\"},{\"address\":\"EuBtoUZmMLEuixksqrWBF6VpNpyPEvVBD9DTr1z6MRmC\",\"uiAmount\":267374.300083,\"decimals\":6,\"amount\":\"267374300083\",\"uiAmountString\":\"267374.300083\"},{\"address\":\"BAWugjvxVUi5N1Jox6hLHAk7iF54NqVRdD1seCf2uH8H\",\"uiAmount\":249888.77,\"decimals\":6,\"amount\":\"249888770000\",\"uiAmountString\":\"249888.77\"},{\"address\":\"CK5prww31juSNGJWDtsjWYDEnBhKZtGWPoytoJw647vk\",\"uiAmount\":236026.917576,\"decimals\":6,\"amount\":\"236026917576\",\"uiAmountString\":\"236026.917576\"},{\"address\":\"5nu6HDY7t1Ds8oPNsArrhb1rzvRqmGubyteyAUncFyNb\",\"uiAmount\":230766.432318,\"decimals\":6,\"amount\":\"230766432318\",\"uiAmountString\":\"230766.432318\"},{\"address\":\"G8ya6vJQ2RMEQz6JkLsDNEPtBGYv2cJyMK4z2kQn7Y8Y\",\"uiAmount\":223444.244965,\"decimals\":6,\"amount\":\"223444244965\",\"uiAmountString\":\"223444.244965\"},{\"address\":\"BPkxv9gNCUShv5oWnRfoSQA7Vngqb19Qc2Eba8EPDeJi\",\"uiAmount\":219997.75687,\"decimals\":6,\"amount\":\"219997756870\",\"uiAmountString\":\"219997.75687\"},{\"address\":\"8bnSU6JVhHb8hKv25oWK3B6CN4gw378UWo9jnSyMBm82\",\"uiAmount\":199190.671862,\"decimals\":6,\"amount\":\"199190671862\",\"uiAmountString\":\"199190.671862\"},{\"address\":\"GTL1H4uDhiY1UR1kd1NqzBrrB2ZpFASDeRdFL4Qn6Jiz\",\"uiAmount\":190225.72923,\"decimals\":6,\"amount\":\"190225729230\",\"uiAmountString\":\"190225.72923\"},{\"address\":\"8ShNmrguYpwRzvqVvm7UrFxE1R8tMojnC8QeaByfnANX\",\"uiAmount\":188739.202837,\"decimals\":6,\"amount\":\"188739202837\",\"uiAmountString\":\"188739.202837\"},{\"address\":\"7rTgXQN3cjBf6GRh1pFkc3nD1kKovzjcJYBad2Xtq5kG\",\"uiAmount\":183852.696366,\"decimals\":6,\"amount\":\"183852696366\",\"uiAmountString\":\"183852.696366\"},{\"address\":\"5swBaTjW3bHMN4SwkRD1jxDtfJu5JDdrtxt5EZiun9MU\",\"uiAmount\":174522.50916,\"decimals\":6,\"amount\":\"174522509160\",\"uiAmountString\":\"174522.50916\"},{\"address\":\"94eL7ESwJj3fwbemDv7bPiA6gNCve3RHSfzVLpBidM8C\",\"uiAmount\":166334.82757,\"decimals\":6,\"amount\":\"166334827570\",\"uiAmountString\":\"166334.82757\"},{\"address\":\"N7K8J3uDSjeM2HJ5WCDuXKHCbufqAzZ5WzSo5oU8nED\",\"uiAmount\":162060.430695,\"decimals\":6,\"amount\":\"162060430695\",\"uiAmountString\":\"162060.430695\"},{\"address\":\"6z3QyVS36nQ9fk2YvToxqJqXqtAFsSijqgHxpzKyG5xn\",\"uiAmount\":159500.862188,\"decimals\":6,\"amount\":\"159500862188\",\"uiAmountString\":\"159500.862188\"},{\"address\":\"A539tRuirWv3EUxnNnSRLEqVL2NoxeG9gtkYdD6qUWoZ\",\"uiAmount\":157467.1953,\"decimals\":6,\"amount\":\"157467195300\",\"uiAmountString\":\"157467.1953\"},{\"address\":\"FaYbdU3rCPcpxvZEALa7QB8uMKLUdj6WAE7iQv4shJ2p\",\"uiAmount\":156955.986252,\"decimals\":6,\"amount\":\"156955986252\",\"uiAmountString\":\"156955.986252\"},{\"address\":\"8Am2NKsHozvH9J1Ub5ntdLhGySUsD5P4yYBkcoPQ6NXQ\",\"uiAmount\":143276.133811,\"decimals\":6,\"amount\":\"143276133811\",\"uiAmountString\":\"143276.133811\"},{\"address\":\"7y6wgJmoj5jejaaR1iyY3wPtnqBAkW7SrCycNwTfVj74\",\"uiAmount\":133248.96676,\"decimals\":6,\"amount\":\"133248966760\",\"uiAmountString\":\"133248.96676\"},{\"address\":\"J7fL2rcMQFXwPVAGPaJe8EiRvkfmpaweiVLLQDoDMrEG\",\"uiAmount\":129425.087696,\"decimals\":6,\"amount\":\"129425087696\",\"uiAmountString\":\"129425.087696\"},{\"address\":\"EmY9WKQZD1R1WYZR9v52n6SSxpTNYrFdSJjHi87X4Rqj\",\"uiAmount\":127716.707385,\"decimals\":6,\"amount\":\"127716707385\",\"uiAmountString\":\"127716.707385\"},{\"address\":\"GrWQPRCChX2VZ6R1ScqS6SmTumsstRGfxWgrbMjXpVjS\",\"uiAmount\":125505.0,\"decimals\":6,\"amount\":\"125505000000\",\"uiAmountString\":\"125505\"},{\"address\":\"25MSTPDRzUy7KBmstGQMRfvYrzhKpKKp8DfQxZSzkCh2\",\"uiAmount\":125010.350663,\"decimals\":6,\"amount\":\"125010350663\",\"uiAmountString\":\"125010.350663\"},{\"address\":\"4BNTwx9CAegsVeqhqefaCAw4KJu7VtTBDZ6vVPPvNuQa\",\"uiAmount\":123347.912281,\"decimals\":6,\"amount\":\"123347912281\",\"uiAmountString\":\"123347.912281\"},{\"address\":\"HsGZbgf3aVbeKaUCqWfGUy8L7YZbQB1ELeage6tfFCtN\",\"uiAmount\":122486.419388,\"decimals\":6,\"amount\":\"122486419388\",\"uiAmountString\":\"122486.419388\"},{\"address\":\"Ct4zwLC397CspnLrp3Javewp4dEhA4CPb63GtEhC7v93\",\"uiAmount\":120276.300117,\"decimals\":6,\"amount\":\"120276300117\",\"uiAmountString\":\"120276.300117\"},{\"address\":\"HrTCXfPeZ2tk9YnyECCr5xXSeWGC5sW2Z1KWL43NvzeF\",\"uiAmount\":107218.976339,\"decimals\":6,\"amount\":\"107218976339\",\"uiAmountString\":\"107218.976339\"},{\"address\":\"HrGCMEWF7fAyVfzJVEv9kN2qj1Gn5wbHTjacFfCF9hy8\",\"uiAmount\":105859.413928,\"decimals\":6,\"amount\":\"105859413928\",\"uiAmountString\":\"105859.413928\"},{\"address\":\"jEHX2NeKMhoLyLPQRvrZo6vvz62PmW29cLjj1RiSfdU\",\"uiAmount\":103101.0,\"decimals\":6,\"amount\":\"103101000000\",\"uiAmountString\":\"103101\"},{\"address\":\"2RgRYfuDoV3V8HU65HDMwdrt7pdojYVcaLN7HcE5AwUn\",\"uiAmount\":101477.983832,\"decimals\":6,\"amount\":\"101477983832\",\"uiAmountString\":\"101477.983832\"},{\"address\":\"4oUWj2AmybEfkfezneFpNaARv6suznJuFM5CCcBFrJNq\",\"uiAmount\":99910.279374,\"decimals\":6,\"amount\":\"99910279374\",\"uiAmountString\":\"99910.279374\"},{\"address\":\"4VySeZLMJKeAxNuwjRuMLUL3UpNnednDAxZPW4aymcKy\",\"uiAmount\":98887.995237,\"decimals\":6,\"amount\":\"98887995237\",\"uiAmountString\":\"98887.995237\"},{\"address\":\"Et8PF8R2LmQao4gLhdmCZEjmqwbAqKbkaPa5xk8Doemk\",\"uiAmount\":97621.601335,\"decimals\":6,\"amount\":\"97621601335\",\"uiAmountString\":\"97621.601335\"},{\"address\":\"FxjUAhDD9n7mim9YUgxuK4VJSRcBxskmqGKgGkrysnc\",\"uiAmount\":97572.695184,\"decimals\":6,\"amount\":\"97572695184\",\"uiAmountString\":\"97572.695184\"},{\"address\":\"EA7DwKTvJmfJrCSHsrwruje7iAtgSyHZkfE39SRQgRd8\",\"uiAmount\":90710.67298,\"decimals\":6,\"amount\":\"90710672980\",\"uiAmountString\":\"90710.67298\"},{\"address\":\"28E4XLLomh6bfh4S6dx1dr58Ph5iNgkB5Rnp11f4rCKH\",\"uiAmount\":87166.021266,\"decimals\":6,\"amount\":\"87166021266\",\"uiAmountString\":\"87166.021266\"},{\"address\":\"ABSxnE3GXgH69KLrQFEfdd54xrbc8gHQsJH9nDbs3KUR\",\"uiAmount\":85700.199387,\"decimals\":6,\"amount\":\"85700199387\",\"uiAmountString\":\"85700.199387\"},{\"address\":\"57jDXuTVqVshrZATcvbyeNfYw9vSqfjAS1S64j4HhrQ6\",\"uiAmount\":83418.301564,\"decimals\":6,\"amount\":\"83418301564\",\"uiAmountString\":\"83418.301564\"},{\"address\":\"FZPPq1U7BqpqAnV7naHThsdumZiUWJY4Q4784HQ8a3KM\",\"uiAmount\":81831.261779,\"decimals\":6,\"amount\":\"81831261779\",\"uiAmountString\":\"81831.261779\"},{\"address\":\"32ydWe3wTAetmPG6oc5NN6uC5fhQhYScxx9CQa5UVd15\",\"uiAmount\":81342.38641,\"decimals\":6,\"amount\":\"81342386410\",\"uiAmountString\":\"81342.38641\"},{\"address\":\"C7qfL8JzWViuQdVkBQxyPU9XnGYhToWHzcgGF7SbCVxp\",\"uiAmount\":77248.288245,\"decimals\":6,\"amount\":\"77248288245\",\"uiAmountString\":\"77248.288245\"},{\"address\":\"FtcWp3ggRXAPUSCyakAaKMyRbEVGY4Z8M38qWMTwVBe2\",\"uiAmount\":74250.0,\"decimals\":6,\"amount\":\"74250000000\",\"uiAmountString\":\"74250\"},{\"address\":\"AQzvfjVeWNEeXvbzHCVY7jzPEfNSymrKs1W8z9Ad2sv1\",\"uiAmount\":72336.154482,\"decimals\":6,\"amount\":\"72336154482\",\"uiAmountString\":\"72336.154482\"},{\"address\":\"ZXWRoN79xu4Jrih5qZbVK2XBdQWqvtHLXj6VU8vfHWk\",\"uiAmount\":71648.407313,\"decimals\":6,\"amount\":\"71648407313\",\"uiAmountString\":\"71648.407313\"},{\"address\":\"EnURKVYFJCjBeiWdxn2bQa2RDQfNq3h2SJy6R1bu3geq\",\"uiAmount\":69903.973177,\"decimals\":6,\"amount\":\"69903973177\",\"uiAmountString\":\"69903.973177\"},{\"address\":\"BDKEnq4EWEyKh5sypjYfVfsrvbEj8fEuvybA5SyxY662\",\"uiAmount\":69763.43935,\"decimals\":6,\"amount\":\"69763439350\",\"uiAmountString\":\"69763.43935\"},{\"address\":\"CG8vBSopUJE3SvW3bNaerqj2rrtBX2U13AeB1tHTvcrM\",\"uiAmount\":69266.225714,\"decimals\":6,\"amount\":\"69266225714\",\"uiAmountString\":\"69266.225714\"},{\"address\":\"4ABqRPCZUg3kJVj2X9rox6TXSBHGYyTQtx11tQGFgZU4\",\"uiAmount\":67547.097676,\"decimals\":6,\"amount\":\"67547097676\",\"uiAmountString\":\"67547.097676\"}]},\"id\":1}",
+        "supply": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476447837},\"value\":{\"amount\":\"736727705597289\",\"decimals\":6,\"uiAmount\":736727705.597289,\"uiAmountString\":\"736727705.597289\"}},\"id\":1}\n"
+      },
+      "credit": {
+        "label": "Data provided by CoinGecko",
+        "url": "https://www.coingecko.com/en/api/",
+        "onchainLabel": "Powered by GeckoTerminal",
+        "onchainUrl": "https://www.geckoterminal.com/"
+      },
+      "liveStatus": "complete",
+      "pendingChecks": []
+    }
+  },
+  {
+    "surface": "Native Chrome action",
+    "build": "1.0.1",
+    "archiveSha256": "514d6971fc866c782650629c31e370b199e6916e22b8bfd7690ae3168c771c49",
+    "runtimeSha256": {
+      "extension/index.html": "75198c051dbafd95c8b544f161ab33a5423d25797d396fe4480ad81cba530d68",
+      "extension/app.mjs": "6ba1428ba1d1331e40c8ae614db9630eb0bb396fe28a633f412b2889fadb84a7",
+      "extension/data-worker.mjs": "27ebd79e2dee0616f4758b42fac832513a8e24973d1ce279f5c0e3cdd329f98e",
+      "extension/export.mjs": "e4da433d6c36339c3c53e2f0404afa147a311276c37d81d06a0da22757cc4b42",
+      "extension/png-metadata.mjs": "6fd8b80a8077d96978f8e1c958e5a28f7147ef6522c3c1f824453ad17623e145",
+      "extension/style.css": "e291bfdaf5de69bf42174463dfd8dda72522b67579b43b1c896540a59d3954e6",
+      "extension/core/address.mjs": "3338c753047cbeba494503a927796025fa766b398fc9b336424d359b38a567d7",
+      "extension/core/metrics.mjs": "5fdabd98c65449030e256250fb8b8391f5446e238ccf7825fb6ffb4df68ac44b",
+      "extension/core/report.mjs": "15915556a01991e4d820e0407cf2a6d2af267d43a34619aaf03440a758a74203",
+      "extension/core/sources.mjs": "a299f296b86a3ff9ee7d482da196041d6a3ec986d468fdca5585cb89d4c0faab",
+      "extension/manifest.json": "7bf27e6497f37fb86abd2a82dab59df07d71f07e2d33fc57ca17b31c2de80673",
+      "extension/worker.mjs": "847906429ce59d9b3586cff90a08b1f29153fab442fb1e6b9ba7f96b6fe6c70f"
+    },
+    "network": "Real public HTTPS, zero credentials, no route interception",
+    "issuer": "https://docs.paxos.com/guides/stablecoin/pyusd/mainnet",
+    "mintAbsentFromRawArchive": true,
+    "mainnet": {
+      "endpoint": "https://moltnode.ag/solana",
+      "method": "getGenesisHash",
+      "at": "2026-12-02T05:17:17.178Z",
+      "http": 200,
+      "raw": "{\"jsonrpc\":\"2.0\",\"result\":\"5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d\",\"id\":1}",
+      "sha256": "4c7d22c9fc5f5b5da1bb5c38dcb7cfa3014e7ea0e1334a6220663cebcc2acdf8"
+    },
+    "startedAt": "2026-12-02T05:17:21.476Z",
+    "firstMs": 778,
+    "usableMs": 1731,
+    "finalMs": 1731,
+    "stages": [
+      {
+        "stage": "checking",
+        "ms": 779,
+        "verdict": "AVOID",
+        "top10": "GeckoTerminal holder distribution — 85.7024%"
+      },
+      {
+        "stage": "complete",
+        "ms": 1731,
+        "verdict": "AVOID",
+        "top10": "RPC token accounts — 85.7024%"
+      }
+    ],
+    "width": 400,
+    "height": 600,
+    "cleanSettings": true,
+    "filename": "SolCheck-PYUSD-AVOID.json",
+    "evidence": [
+      "Mint and freeze authority\n\nMint authority — DRXA1H9SjZPyPCEeuAWpfwk8GqVW6dZsKFAtdfpFwApX · confirmed on-chain\n\nhttps://moltnode.ag/solana · getAccountInfo · result.value.data.parsed.info.mintAuthority · slot 476447852\n\nFreeze authority — 2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk · confirmed on-chain\n\nhttps://moltnode.ag/solana · getAccountInfo · result.value.data.parsed.info.freezeAuthority · slot 476447852\n\nToken program — TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\n\nDecimals — 6 · Raw supply — 736727705597289 · RPC slot — 476447852\n\nExtensions — mintCloseAuthority, permanentDelegate, transferFeeConfig, confidentialTransferMint, confidentialTransferFeeConfig, transferHook, metadataPointer, tokenMetadata\n\nPermanent delegates — 2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk · Fee schedules — olderTransferFee 0 bps, newerTransferFee 0 bps",
+      "Top ten balances\n\nRPC token accounts — 85.7024%\n\nhttps://moltnode.ag/solana · getTokenLargestAccounts · result.value[].amount · slot 476447853\n\nhttps://moltnode.ag/solana · getTokenSupply · result.value.amount · slot 476447851\n\nRaw top-account sum / supply — 631393633371523 / 736727705597289\n\nLargest accounts / denominator RPC slots — 476447853 / 476447851\n\nIndexed distribution updated — unavailable\n\nAn account can hold funds for many people. A person can control several accounts."
+    ],
+    "pageErrors": [],
+    "browserConsoleErrors": [],
+    "exportSha256": "0136e1caca96c384a35f882fc5a45b5f801c9107db90ae5c76b19481ec69fe31",
+    "verification": {
+      "threeFieldsVerifiedOnChain": true,
+      "exact": {
+        "returnedAccounts": 20,
+        "counted": 10,
+        "numerator": "631393633371523",
+        "denominator": "736727705597289",
+        "recomputedPercent": "85.7024",
+        "largestSlot": 476447853,
+        "denominatorSlot": 476447851
+      }
+    },
+    "report": {
+      "schema": 1,
+      "mode": "Live · public API + RPC",
+      "asOf": "2026-12-02T05:17:23.195Z",
+      "archiveSha256": null,
+      "verdict": "AVOID",
+      "summary": "Its rules allow someone to create more tokens and freeze accounts and move tokens out of accounts.",
+      "cards": [
+        {
+          "id": "control",
+          "title": "Can someone print more or freeze my tokens?",
+          "status": "AVOID",
+          "answer": "Its rules allow someone to create more tokens and freeze accounts and move tokens out of accounts."
+        },
+        {
+          "id": "liquidity",
+          "title": "Could I sell after buying?",
+          "status": "CLEAR",
+          "answer": "The deepest pool found holds $18,842,816 and has traded for 917 days."
+        },
+        {
+          "id": "holders",
+          "title": "Do a few holders own most of it?",
+          "status": "AVOID",
+          "answer": "The 10 largest token accounts hold 85.7% of supply. Exchange and pool accounts can be included."
+        },
+        {
+          "id": "pressure",
+          "title": "Are people rushing to sell?",
+          "status": "AVOID",
+          "answer": "98% of the last hour’s 50 swaps sold this token in the selected pool."
+        },
+        {
+          "id": "identity",
+          "title": "Does this token have a track record?",
+          "status": "CAUTION",
+          "answer": "The address is listed, but the pool count, trading volume or token valuation deserves a closer look."
+        }
+      ],
+      "facts": {
+        "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+        "symbol": "PYUSD",
+        "name": "PayPal USD",
+        "chain": {
+          "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "mintAuthorityKnown": true,
+          "freezeAuthorityKnown": true,
+          "mintAuthority": "DRXA1H9SjZPyPCEeuAWpfwk8GqVW6dZsKFAtdfpFwApX",
+          "freezeAuthority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+          "complete": false,
+          "decimals": 6,
+          "supply": "736727705597289",
+          "fees": [
+            {
+              "schedule": "olderTransferFee",
+              "bps": 0,
+              "epoch": 605
+            },
+            {
+              "schedule": "newerTransferFee",
+              "bps": 0,
+              "epoch": 605
+            }
+          ],
+          "delegates": [
+            "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk"
+          ],
+          "restrictions": [],
+          "unknown": [
+            "confidentialTransferMint",
+            "confidentialTransferFeeConfig",
+            "transferHook"
+          ],
+          "extensions": [
+            "mintCloseAuthority",
+            "permanentDelegate",
+            "transferFeeConfig",
+            "confidentialTransferMint",
+            "confidentialTransferFeeConfig",
+            "transferHook",
+            "metadataPointer",
+            "tokenMetadata"
+          ]
+        },
+        "mintSlot": 476447852,
+        "nonMint": false,
+        "top": {
+          "pct": "85.7024",
+          "numerator": "631393633371523",
+          "denominator": "736727705597289",
+          "count": 10,
+          "basis": "RPC token accounts",
+          "denominatorSource": "supply"
+        },
+        "largestSlot": 476447853,
+        "supplySlot": 476447851,
+        "reserve": 18842815.9939,
+        "fdv": 738503433.247668,
+        "cap": 2341730211.66074,
+        "price": 1.0024102903,
+        "listedId": "paypal-usd",
+        "score": 79.22077922077922,
+        "security": {
+          "mint": null,
+          "freeze": null,
+          "honeypot": "unknown"
+        },
+        "pool": {
+          "address": "9tXiuRRw7kbejLhZXtxDxYs2REe43uH2e7k1kocgdM9B",
+          "name": "PYUSD / USDC",
+          "created": "2024-05-29T03:06:00Z",
+          "quote": false,
+          "venue": "orca"
+        },
+        "ageHours": 22010.18977638889,
+        "pageCount": 20,
+        "depthToFdv": 0.02551486580236491,
+        "capToFdv": 3.1709131010571836,
+        "impact": [
+          {
+            "size": 100,
+            "pct": 0.001061401211275018
+          },
+          {
+            "size": 1000,
+            "pct": 0.010612998294318145
+          }
+        ],
+        "hour": {
+          "buys": 1,
+          "sells": 49,
+          "volume": 8308.7099331649,
+          "share": 98
+        },
+        "day": {
+          "buys": 68,
+          "sells": 1021,
+          "volume": 2270977.62840271,
+          "share": 93.75573921028466
+        },
+        "trades": null
+      },
+      "fieldEvidence": {
+        "mintAuthority": {
+          "kind": "on-chain",
+          "value": "DRXA1H9SjZPyPCEeuAWpfwk8GqVW6dZsKFAtdfpFwApX",
+          "sources": [
+            {
+              "check": "mint",
+              "path": "result.value.data.parsed.info.mintAuthority",
+              "provider": "Solana RPC",
+              "endpoint": "https://moltnode.ag/solana · getAccountInfo",
+              "at": "2026-12-02T05:17:22.156Z",
+              "slot": 476447852,
+              "sha256": "b37b478459eb3cb6d84b85ba748b62a8a13e84dda1b86b3c5dff71770984c960"
+            }
+          ]
+        },
+        "freezeAuthority": {
+          "kind": "on-chain",
+          "value": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+          "sources": [
+            {
+              "check": "mint",
+              "path": "result.value.data.parsed.info.freezeAuthority",
+              "provider": "Solana RPC",
+              "endpoint": "https://moltnode.ag/solana · getAccountInfo",
+              "at": "2026-12-02T05:17:22.156Z",
+              "slot": 476447852,
+              "sha256": "b37b478459eb3cb6d84b85ba748b62a8a13e84dda1b86b3c5dff71770984c960"
+            }
+          ]
+        },
+        "top10": {
+          "kind": "on-chain",
+          "value": "85.7024",
+          "sources": [
+            {
+              "check": "largest",
+              "path": "result.value[].amount",
+              "provider": "Solana RPC",
+              "endpoint": "https://moltnode.ag/solana · getTokenLargestAccounts",
+              "at": "2026-12-02T05:17:23.195Z",
+              "slot": 476447853,
+              "sha256": "2d014cc913d8db2cf77cf44d41c1ce2c20aebe892830215fd68b7f3012b0e57d"
+            },
+            {
+              "check": "supply",
+              "path": "result.value.amount",
+              "provider": "Solana RPC",
+              "endpoint": "https://moltnode.ag/solana · getTokenSupply",
+              "at": "2026-12-02T05:17:22.030Z",
+              "slot": 476447851,
+              "sha256": "8f249b1ff135d26487a1a7295215c244d37c323801239cb0d187346e2d88d715"
+            }
+          ]
+        }
+      },
+      "sources": [
+        {
+          "check": "supply",
+          "provider": "Solana RPC",
+          "endpoint": "https://moltnode.ag/solana · getTokenSupply",
+          "at": "2026-12-02T05:17:22.030Z",
+          "status": 200,
+          "ok": true,
+          "detail": null,
+          "sha256": "8f249b1ff135d26487a1a7295215c244d37c323801239cb0d187346e2d88d715"
+        },
+        {
+          "check": "info",
+          "provider": "GeckoTerminal",
+          "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo/info",
+          "at": "2026-12-02T05:17:22.052Z",
+          "status": 200,
+          "ok": true,
+          "detail": null,
+          "sha256": "0fe3f33919f5291f0cc7232f13f0a7152be1722dd6163cf072ea34c6c7c2efc3"
+        },
+        {
+          "check": "mint",
+          "provider": "Solana RPC",
+          "endpoint": "https://api.mainnet-beta.solana.com · getAccountInfo",
+          "at": "2026-12-02T05:17:21.889Z",
+          "status": 403,
+          "ok": false,
+          "detail": "HTTP 403",
+          "sha256": "bc0ea9aca8163841a3ec34f93cd6b34ed82b6a5fa13af6c434c03c9f1c0cc822"
+        },
+        {
+          "check": "mint",
+          "provider": "Solana RPC",
+          "endpoint": "https://moltnode.ag/solana · getAccountInfo",
+          "at": "2026-12-02T05:17:22.156Z",
+          "status": 200,
+          "ok": true,
+          "detail": null,
+          "sha256": "b37b478459eb3cb6d84b85ba748b62a8a13e84dda1b86b3c5dff71770984c960"
+        },
+        {
+          "check": "pools",
+          "provider": "GeckoTerminal",
+          "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo/pools?page=1",
+          "at": "2026-12-02T05:17:22.194Z",
+          "status": 200,
+          "ok": true,
+          "detail": null,
+          "sha256": "a572f5e17da90847c06e29dcd78255a0b3e42d566ee4ba50682eef087af5ee10"
+        },
+        {
+          "check": "token",
+          "provider": "GeckoTerminal",
+          "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+          "at": "2026-12-02T05:17:22.197Z",
+          "status": 200,
+          "ok": true,
+          "detail": null,
+          "sha256": "6d2c825f43285e1a51d4dd8ea9729287210bb5ae65e6db462edcaef0cea4ec9d"
+        },
+        {
+          "check": "trades",
+          "provider": "GeckoTerminal",
+          "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/pools/9tXiuRRw7kbejLhZXtxDxYs2REe43uH2e7k1kocgdM9B/trades",
+          "at": "2026-12-02T05:17:22.373Z",
+          "status": 429,
+          "ok": false,
+          "detail": "HTTP 429",
+          "sha256": "fe01ad53fdd7d0cfad305454076eac66eb2621cb75eea3d52130e35f2b7a2542"
+        },
+        {
+          "check": "largest",
+          "provider": "Solana RPC",
+          "endpoint": "https://moltnode.ag/solana · getTokenLargestAccounts",
+          "at": "2026-12-02T05:17:23.195Z",
+          "status": 200,
+          "ok": true,
+          "detail": null,
+          "sha256": "2d014cc913d8db2cf77cf44d41c1ce2c20aebe892830215fd68b7f3012b0e57d"
+        }
+      ],
+      "rawResponses": {
+        "mint": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476447852,\"apiVersion\":\"4.3.0-alpha.2\"},\"value\":{\"lamports\":2078412094,\"data\":{\"program\":\"spl-token-2022\",\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"mintCloseAuthority\",\"state\":{\"closeAuthority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\"}},{\"extension\":\"permanentDelegate\",\"state\":{\"delegate\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\"}},{\"extension\":\"transferFeeConfig\",\"state\":{\"newerTransferFee\":{\"epoch\":605,\"maximumFee\":0,\"transferFeeBasisPoints\":0},\"olderTransferFee\":{\"epoch\":605,\"maximumFee\":0,\"transferFeeBasisPoints\":0},\"transferFeeConfigAuthority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\",\"withdrawWithheldAuthority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\",\"withheldAmount\":0}},{\"extension\":\"confidentialTransferMint\",\"state\":{\"auditorElgamalPubkey\":null,\"authority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\",\"autoApproveNewAccounts\":false}},{\"extension\":\"confidentialTransferFeeConfig\",\"state\":{\"authority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\",\"harvestToMintEnabled\":true,\"withdrawWithheldAuthorityElgamalPubkey\":\"HDfmQztzBN2Cc3rkDZuL88SfWw5sSajVMyiz5QaQHFc=\",\"withheldAmount\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==\"}},{\"extension\":\"transferHook\",\"state\":{\"authority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\",\"metadataAddress\":\"2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo\",\"name\":\"PayPal USD\",\"symbol\":\"PYUSD\",\"updateAuthority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\",\"uri\":\"https://token-metadata.paxos.com/pyusd_metadata/prod/solana/pyusd_metadata.json\"}}],\"freezeAuthority\":\"2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk\",\"isInitialized\":true,\"mintAuthority\":\"DRXA1H9SjZPyPCEeuAWpfwk8GqVW6dZsKFAtdfpFwApX\",\"supply\":\"736727705597289\"},\"type\":\"mint\"},\"space\":866},\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"executable\":false,\"rentEpoch\":18446744073709551615,\"space\":866}},\"id\":1}",
+        "largest": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476447853,\"apiVersion\":\"4.3.2\"},\"value\":[{\"address\":\"47od2TPRvqJipfPVWZdyenLEngPw8hC36nDxiLyvGsEP\",\"uiAmount\":393571705.253644,\"decimals\":6,\"amount\":\"393571705253644\",\"uiAmountString\":\"393571705.253644\"},{\"address\":\"73dD1aFEaEWvDrtAWUUBjRKjgzk3ZUtAYAQt9HE2sau\",\"uiAmount\":47550339.774787,\"decimals\":6,\"amount\":\"47550339774787\",\"uiAmountString\":\"47550339.774787\"},{\"address\":\"8DTDRUuohMeKMabZpciHVDV1gwfd3Y74EGta3hY1ckdN\",\"uiAmount\":34455887.083565,\"decimals\":6,\"amount\":\"34455887083565\",\"uiAmountString\":\"34455887.083565\"},{\"address\":\"2zwY48mkxKezb5w3mGZDM5QEje5ibTNf5FA8oaEJAVej\",\"uiAmount\":30148610.314795,\"decimals\":6,\"amount\":\"30148610314795\",\"uiAmountString\":\"30148610.314795\"},{\"address\":\"7RCBfgRgm3pMv42ZzvQNuXydThVatpRcYbcWUNvyMCJN\",\"uiAmount\":25000101.028307,\"decimals\":6,\"amount\":\"25000101028307\",\"uiAmountString\":\"25000101.028307\"},{\"address\":\"9u3nrtuwpWNaM7z1PSSbwW55jMt89QN2SAmMTYq2KM2o\",\"uiAmount\":24993500.0,\"decimals\":6,\"amount\":\"24993500000000\",\"uiAmountString\":\"24993500\"},{\"address\":\"3fSaBEsRAqS8926VcPth7wGGNN2Wz2ZUssDW4dBVyndP\",\"uiAmount\":19999999.89,\"decimals\":6,\"amount\":\"19999999890000\",\"uiAmountString\":\"19999999.89\"},{\"address\":\"6nHCEpGbpFso86gFbackQGJuoJGmHCbxi4JWFqQbTmGH\",\"uiAmount\":19999999.767889,\"decimals\":6,\"amount\":\"19999999767889\",\"uiAmountString\":\"19999999.767889\"},{\"address\":\"96qKK86dMuyGRYmoAGjvcBtF1e5TUJWy2UuUnzmA6ERK\",\"uiAmount\":19943398.302725,\"decimals\":6,\"amount\":\"19943398302725\",\"uiAmountString\":\"19943398.302725\"},{\"address\":\"BACKYv2xKnd8zCnzFpMTDKvCD3LMWdT8YamSmxtmakfa\",\"uiAmount\":15730091.955811,\"decimals\":6,\"amount\":\"15730091955811\",\"uiAmountString\":\"15730091.955811\"},{\"address\":\"Ffeie177PRngys3SwNH44AYdT9yExm63GAmTXHdmL1k1\",\"uiAmount\":12845213.890578,\"decimals\":6,\"amount\":\"12845213890578\",\"uiAmountString\":\"12845213.890578\"},{\"address\":\"EeF6oBy6AQiBJoRx5xiRNxa6cmpQE3ayVagj28QFZuyg\",\"uiAmount\":10838892.190276,\"decimals\":6,\"amount\":\"10838892190276\",\"uiAmountString\":\"10838892.190276\"},{\"address\":\"85oGgS3uTWsuJFjmQB2ecRbjPZmhUx82AX73Cbhdi24r\",\"uiAmount\":7895357.459966,\"decimals\":6,\"amount\":\"7895357459966\",\"uiAmountString\":\"7895357.459966\"},{\"address\":\"J9btqprqRAp871qt6HVAbkyV8ft2aStFMxLFzmAsbZL2\",\"uiAmount\":7861786.782424,\"decimals\":6,\"amount\":\"7861786782424\",\"uiAmountString\":\"7861786.782424\"},{\"address\":\"5pKfqLJqwmUhAda3m6ubeeyL7xqLCSrG15WrL4NtcFEd\",\"uiAmount\":7666405.752127,\"decimals\":6,\"amount\":\"7666405752127\",\"uiAmountString\":\"7666405.752127\"},{\"address\":\"Ciwav8um9i58KdUaEq3LPJvkJ7eSX4ezVjGoMnjJFz7d\",\"uiAmount\":3135237.86,\"decimals\":6,\"amount\":\"3135237860000\",\"uiAmountString\":\"3135237.86\"},{\"address\":\"5nKiSQdA11qZj14yEXpuxdgcLmYLJVmhS9oHgGo6tPEF\",\"uiAmount\":2879838.5,\"decimals\":6,\"amount\":\"2879838500000\",\"uiAmountString\":\"2879838.5\"},{\"address\":\"GUENeLN1ufX4K5622DbyYoQFhaWxMKoCFycvLSEYsykN\",\"uiAmount\":2876803.667579,\"decimals\":6,\"amount\":\"2876803667579\",\"uiAmountString\":\"2876803.667579\"},{\"address\":\"Gm2itCNPBpBSSrgCA194pmErjwHAFVpvBBFvpdTF5LuJ\",\"uiAmount\":2741929.596443,\"decimals\":6,\"amount\":\"2741929596443\",\"uiAmountString\":\"2741929.596443\"},{\"address\":\"GRqBwhFqUkb3HzS2wyF7aHmKtVWitdZUzXbEsdYn4w1C\",\"uiAmount\":2400000.0,\"decimals\":6,\"amount\":\"2400000000000\",\"uiAmountString\":\"2400000\"}]},\"id\":1}",
+        "supply": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476447851,\"apiVersion\":\"4.4.0\"},\"value\":{\"uiAmount\":736727705.597289,\"decimals\":6,\"amount\":\"736727705597289\",\"uiAmountString\":\"736727705.597289\"}},\"id\":1}"
+      },
+      "credit": {
+        "label": "Data provided by CoinGecko",
+        "url": "https://www.coingecko.com/en/api/",
+        "onchainLabel": "Powered by GeckoTerminal",
+        "onchainUrl": "https://www.geckoterminal.com/"
+      },
+      "liveStatus": "complete",
+      "pendingChecks": []
+    }
+  }
+]

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f8f2"><meta name="referrer" content="no-referrer">
+<title>SolCheck — Pre-Swap Solana Token Check</title>
+<link rel="icon" href="./assets/icon48.png"><link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header class="mast"><div class="frame mast-inner">
+<a class="brand" href="./index.html" aria-label="SolCheck home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>SolCheck</a>
+<span class="network">Solana mainnet</span>
+<button id="settings-open" class="quiet settings-button" type="button">Settings</button>
+</div></header>
+<main class="frame">
+<section class="lookup" aria-label="Token lookup">
+<div class="intro"><h1>Check before you swap.</h1><p>Five plain-language checks for any Solana token.</p></div>
+<form id="lookup" novalidate>
+<div class="field-head"><label for="mint">Token address</label>
+<div class="mode" role="group" aria-label="Data mode"><button type="button" id="live-mode" aria-pressed="true">Live</button><button type="button" id="saved-mode" aria-pressed="false">Snapshot</button></div></div>
+<div class="input-line"><input id="mint" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="alert" placeholder="Paste a Solana mint address"><button class="primary" id="check" type="submit">Check <span aria-hidden="true">↗</span></button></div>
+<div class="examples"><span>Try a snapshot</span><div id="examples"></div></div>
+<button type="button" class="page-action" id="from-tab" hidden>Use token from current tab</button>
+<p id="alert" class="alert" role="status" aria-live="polite"></p>
+</form></section>
+<section class="report" id="report" aria-label="Token report" hidden>
+<div class="report-grid">
+<div class="signal-card" id="signal" aria-live="polite" aria-atomic="true">
+<div class="signal-top"><span id="origin"></span><span class="lamps" aria-hidden="true"><i></i><i></i><i></i></span></div>
+<div class="asset-line"><strong id="symbol"></strong><span id="asset-name"></span></div>
+<h2 id="verdict"></h2><p id="summary"></p>
+<div class="time"><time id="as-of"></time><span id="progress"></span></div></div>
+<div class="checks"><h3>What we found</h3><ol id="cards"></ol></div>
+</div>
+<details id="evidence"><summary>Technical evidence <span>CoinGecko + Solana RPC</span></summary><div id="evidence-body"></div></details>
+<div class="export"><strong>Take your report</strong><div class="actions"><button type="button" id="copy">Copy</button><button type="button" id="png">PNG</button><button type="button" id="json">JSON</button><button type="button" id="md">Markdown</button></div><span id="export-status" role="status"></span></div>
+</section>
+</main>
+<footer class="frame footer"><div><a href="https://www.coingecko.com/en/api/" target="_blank" rel="noopener noreferrer">Data provided by CoinGecko</a><span> · </span><a href="https://www.geckoterminal.com/" target="_blank" rel="noopener noreferrer">Powered by GeckoTerminal</a></div><span>Read-only · No wallet connection</span></footer>
+<dialog id="settings"><form id="settings-form"><div class="dialog-head"><h2>Data settings</h2><button type="button" class="quiet" id="settings-close" aria-label="Close settings">Close</button></div>
+<label for="key">CoinGecko Analyst key <small>Optional</small></label><input type="password" id="key" autocomplete="off" spellcheck="false">
+<p>Use a complimentary Analyst key for ranked holders, token metadata and a second price source. Only CoinGecko receives this key.</p>
+<label for="rpc">Solana mainnet RPC</label><input id="rpc" type="url" required spellcheck="false" autocomplete="off">
+<p>The default also uses MoltNode for mainnet balances and unavailable mint reads. A custom HTTPS RPC handles all three chain reads on its own. Settings stay in this browser.</p>
+<div class="dialog-foot"><button type="button" class="quiet" id="reset-settings">Reset to public</button><button class="primary" type="submit">Save settings</button></div><p id="settings-msg" role="status"></p></form></dialog>
+<dialog id="preview"><div class="dialog-head"><h2>Exported card</h2><button type="button" class="quiet" id="preview-close">Close</button></div><button class="quiet" id="linked-card" type="button">Save card with clickable credits</button><img id="png-preview" alt="Exported token report"><p><a href="https://www.coingecko.com/en/api/" target="_blank" rel="noopener noreferrer">Data provided by CoinGecko</a> · <a href="https://www.geckoterminal.com/" target="_blank" rel="noopener noreferrer">Powered by GeckoTerminal</a></p></dialog>
+</body></html>

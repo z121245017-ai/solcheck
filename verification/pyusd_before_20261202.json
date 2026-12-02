@@ -1,0 +1,381 @@
+{
+  "build": "1.0.0",
+  "snapshotEntry": false,
+  "credentials": "none",
+  "network": "unmocked",
+  "runs": [
+    {
+      "surface": "Web",
+      "elapsedMs": 2256,
+      "report": {
+        "schema": 1,
+        "mode": "Live · public API + RPC",
+        "asOf": "2026-12-02T04:52:48.206Z",
+        "archiveSha256": null,
+        "verdict": "AVOID",
+        "summary": "The 10 largest indexed holders hold 85.7% of supply. Exchange and pool accounts can be included.",
+        "cards": [
+          {
+            "id": "control",
+            "title": "Can someone print more or freeze my tokens?",
+            "status": "UNKNOWN",
+            "answer": "The chain could not confirm who controls this token."
+          },
+          {
+            "id": "liquidity",
+            "title": "Could I sell after buying?",
+            "status": "CLEAR",
+            "answer": "The deepest pool found holds $18,838,485.9 and has traded for 917 days."
+          },
+          {
+            "id": "holders",
+            "title": "Do a few holders own most of it?",
+            "status": "AVOID",
+            "answer": "The 10 largest indexed holders hold 85.7% of supply. Exchange and pool accounts can be included."
+          },
+          {
+            "id": "pressure",
+            "title": "Are people rushing to sell?",
+            "status": "AVOID",
+            "answer": "100% of the last hour’s 39 swaps sold this token in the selected pool."
+          },
+          {
+            "id": "identity",
+            "title": "Does this token have a track record?",
+            "status": "CAUTION",
+            "answer": "The address is listed, but the pool count, trading volume or token valuation deserves a closer look."
+          }
+        ],
+        "facts": {
+          "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+          "symbol": "PYUSD",
+          "name": "PayPal USD",
+          "chain": null,
+          "mintSlot": null,
+          "nonMint": false,
+          "top": {
+            "pct": "85.6866",
+            "basis": "GeckoTerminal holder distribution",
+            "asOf": "2026-12-02T04:50:50Z"
+          },
+          "largestSlot": null,
+          "supplySlot": null,
+          "reserve": 18838485.8828,
+          "fdv": 738139033.148906,
+          "cap": 2340574730.61354,
+          "price": 1.0019156705,
+          "listedId": "paypal-usd",
+          "score": 79.22077922077922,
+          "security": {
+            "mint": null,
+            "freeze": null,
+            "honeypot": "unknown"
+          },
+          "pool": {
+            "address": "9tXiuRRw7kbejLhZXtxDxYs2REe43uH2e7k1kocgdM9B",
+            "name": "PYUSD / USDC",
+            "created": "2024-05-29T03:06:00Z",
+            "quote": false,
+            "venue": "orca"
+          },
+          "ageHours": 22009.780057222222,
+          "pageCount": 20,
+          "depthToFdv": 0.025521595575883443,
+          "capToFdv": 3.170913101057172,
+          "impact": [
+            {
+              "size": 100,
+              "pct": 0.0010616451765491932
+            },
+            {
+              "size": 1000,
+              "pct": 0.010615437480972054
+            }
+          ],
+          "hour": {
+            "buys": 0,
+            "sells": 39,
+            "volume": 48067.1709125949,
+            "share": 100
+          },
+          "day": {
+            "buys": 67,
+            "sells": 1037,
+            "volume": 2265044.98508503,
+            "share": 93.93115942028986
+          },
+          "trades": {
+            "sold": 271,
+            "bought": 29,
+            "sellUsd": 345525.8626037847,
+            "buyUsd": 145462.76241043667,
+            "largestUsd": 96857.10734445152,
+            "unknownUsd": 0,
+            "flagged": 0,
+            "returned": 300
+          }
+        },
+        "sources": [
+          {
+            "check": "mint",
+            "provider": "Solana RPC",
+            "endpoint": "https://api.mainnet-beta.solana.com · getAccountInfo",
+            "at": "2026-12-02T04:52:46.721Z",
+            "status": 403,
+            "ok": false,
+            "detail": "HTTP 403",
+            "sha256": "bc0ea9aca8163841a3ec34f93cd6b34ed82b6a5fa13af6c434c03c9f1c0cc822"
+          },
+          {
+            "check": "largest",
+            "provider": "Solana RPC",
+            "endpoint": "https://api.mainnet-beta.solana.com · getTokenLargestAccounts",
+            "at": "2026-12-02T04:52:46.724Z",
+            "status": 403,
+            "ok": false,
+            "detail": "HTTP 403",
+            "sha256": "bc0ea9aca8163841a3ec34f93cd6b34ed82b6a5fa13af6c434c03c9f1c0cc822"
+          },
+          {
+            "check": "supply",
+            "provider": "Solana RPC",
+            "endpoint": "https://api.mainnet-beta.solana.com · getTokenSupply",
+            "at": "2026-12-02T04:52:46.724Z",
+            "status": 403,
+            "ok": false,
+            "detail": "HTTP 403",
+            "sha256": "bc0ea9aca8163841a3ec34f93cd6b34ed82b6a5fa13af6c434c03c9f1c0cc822"
+          },
+          {
+            "check": "token",
+            "provider": "GeckoTerminal",
+            "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+            "at": "2026-12-02T04:52:46.761Z",
+            "status": 200,
+            "ok": true,
+            "detail": null,
+            "sha256": "726e83cb86da0b9335ec456c931d63ec79fe9ad39c6937f0f1dbfd22cc7663e6"
+          },
+          {
+            "check": "info",
+            "provider": "GeckoTerminal",
+            "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo/info",
+            "at": "2026-12-02T04:52:46.765Z",
+            "status": 200,
+            "ok": true,
+            "detail": null,
+            "sha256": "eb4a33f9926fa3ef683bdcb1edcce237d274e7ac38cb8b46ca383988a147d106"
+          },
+          {
+            "check": "pools",
+            "provider": "GeckoTerminal",
+            "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo/pools?page=1",
+            "at": "2026-12-02T04:52:46.929Z",
+            "status": 200,
+            "ok": true,
+            "detail": null,
+            "sha256": "448809377fce3aab68d5704e2847bd50153211b4be4752aa0065079120d0f5a8"
+          },
+          {
+            "check": "trades",
+            "provider": "GeckoTerminal",
+            "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/pools/9tXiuRRw7kbejLhZXtxDxYs2REe43uH2e7k1kocgdM9B/trades",
+            "at": "2026-12-02T04:52:48.204Z",
+            "status": 200,
+            "ok": true,
+            "detail": null,
+            "sha256": "35591483a7035e6c89d85a2f19c3a7a63833cdf3e10a28c50c23377ecaebdd7c"
+          }
+        ],
+        "credit": {
+          "label": "Data provided by CoinGecko",
+          "url": "https://www.coingecko.com/en/api/",
+          "onchainLabel": "Powered by GeckoTerminal",
+          "onchainUrl": "https://www.geckoterminal.com/"
+        }
+      }
+    },
+    {
+      "surface": "extension",
+      "elapsedMs": 829,
+      "report": {
+        "schema": 1,
+        "mode": "Live · public API + RPC",
+        "asOf": "2026-12-02T04:52:49.326Z",
+        "archiveSha256": null,
+        "verdict": "AVOID",
+        "summary": "The 10 largest indexed holders hold 85.7% of supply. Exchange and pool accounts can be included.",
+        "cards": [
+          {
+            "id": "control",
+            "title": "Can someone print more or freeze my tokens?",
+            "status": "UNKNOWN",
+            "answer": "The chain could not confirm who controls this token."
+          },
+          {
+            "id": "liquidity",
+            "title": "Could I sell after buying?",
+            "status": "CLEAR",
+            "answer": "The deepest pool found holds $18,838,485.9 and has traded for 917 days."
+          },
+          {
+            "id": "holders",
+            "title": "Do a few holders own most of it?",
+            "status": "AVOID",
+            "answer": "The 10 largest indexed holders hold 85.7% of supply. Exchange and pool accounts can be included."
+          },
+          {
+            "id": "pressure",
+            "title": "Are people rushing to sell?",
+            "status": "AVOID",
+            "answer": "100% of the last hour’s 39 swaps sold this token in the selected pool."
+          },
+          {
+            "id": "identity",
+            "title": "Does this token have a track record?",
+            "status": "CAUTION",
+            "answer": "The address is listed, but the pool count, trading volume or token valuation deserves a closer look."
+          }
+        ],
+        "facts": {
+          "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+          "symbol": "PYUSD",
+          "name": "PayPal USD",
+          "chain": null,
+          "mintSlot": null,
+          "nonMint": false,
+          "top": {
+            "pct": "85.6866",
+            "basis": "GeckoTerminal holder distribution",
+            "asOf": "2026-12-02T04:50:50Z"
+          },
+          "largestSlot": null,
+          "supplySlot": null,
+          "reserve": 18838485.8828,
+          "fdv": 738139033.148906,
+          "cap": 2340574730.61354,
+          "price": 1.0019156705,
+          "listedId": "paypal-usd",
+          "score": 79.22077922077922,
+          "security": {
+            "mint": null,
+            "freeze": null,
+            "honeypot": "unknown"
+          },
+          "pool": {
+            "address": "9tXiuRRw7kbejLhZXtxDxYs2REe43uH2e7k1kocgdM9B",
+            "name": "PYUSD / USDC",
+            "created": "2024-05-29T03:06:00Z",
+            "quote": false,
+            "venue": "orca"
+          },
+          "ageHours": 22009.780368333333,
+          "pageCount": 20,
+          "depthToFdv": 0.025521595575883443,
+          "capToFdv": 3.170913101057172,
+          "impact": [
+            {
+              "size": 100,
+              "pct": 0.0010616451765491932
+            },
+            {
+              "size": 1000,
+              "pct": 0.010615437480972054
+            }
+          ],
+          "hour": {
+            "buys": 0,
+            "sells": 39,
+            "volume": 48067.1709125949,
+            "share": 100
+          },
+          "day": {
+            "buys": 67,
+            "sells": 1037,
+            "volume": 2265044.98508503,
+            "share": 93.93115942028986
+          },
+          "trades": null
+        },
+        "sources": [
+          {
+            "check": "largest",
+            "provider": "Solana RPC",
+            "endpoint": "https://api.mainnet-beta.solana.com · getTokenLargestAccounts",
+            "at": "2026-12-02T04:52:48.985Z",
+            "status": 403,
+            "ok": false,
+            "detail": "HTTP 403",
+            "sha256": "bc0ea9aca8163841a3ec34f93cd6b34ed82b6a5fa13af6c434c03c9f1c0cc822"
+          },
+          {
+            "check": "supply",
+            "provider": "Solana RPC",
+            "endpoint": "https://api.mainnet-beta.solana.com · getTokenSupply",
+            "at": "2026-12-02T04:52:48.987Z",
+            "status": 403,
+            "ok": false,
+            "detail": "HTTP 403",
+            "sha256": "bc0ea9aca8163841a3ec34f93cd6b34ed82b6a5fa13af6c434c03c9f1c0cc822"
+          },
+          {
+            "check": "mint",
+            "provider": "Solana RPC",
+            "endpoint": "https://api.mainnet-beta.solana.com · getAccountInfo",
+            "at": "2026-12-02T04:52:48.987Z",
+            "status": 403,
+            "ok": false,
+            "detail": "HTTP 403",
+            "sha256": "bc0ea9aca8163841a3ec34f93cd6b34ed82b6a5fa13af6c434c03c9f1c0cc822"
+          },
+          {
+            "check": "info",
+            "provider": "GeckoTerminal",
+            "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo/info",
+            "at": "2026-12-02T04:52:49.138Z",
+            "status": 200,
+            "ok": true,
+            "detail": null,
+            "sha256": "eb4a33f9926fa3ef683bdcb1edcce237d274e7ac38cb8b46ca383988a147d106"
+          },
+          {
+            "check": "pools",
+            "provider": "GeckoTerminal",
+            "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo/pools?page=1",
+            "at": "2026-12-02T04:52:49.153Z",
+            "status": 200,
+            "ok": true,
+            "detail": null,
+            "sha256": "448809377fce3aab68d5704e2847bd50153211b4be4752aa0065079120d0f5a8"
+          },
+          {
+            "check": "token",
+            "provider": "GeckoTerminal",
+            "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+            "at": "2026-12-02T04:52:49.157Z",
+            "status": 200,
+            "ok": true,
+            "detail": null,
+            "sha256": "726e83cb86da0b9335ec456c931d63ec79fe9ad39c6937f0f1dbfd22cc7663e6"
+          },
+          {
+            "check": "trades",
+            "provider": "GeckoTerminal",
+            "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/pools/9tXiuRRw7kbejLhZXtxDxYs2REe43uH2e7k1kocgdM9B/trades",
+            "at": "2026-12-02T04:52:49.326Z",
+            "status": 429,
+            "ok": false,
+            "detail": "HTTP 429",
+            "sha256": "fe01ad53fdd7d0cfad305454076eac66eb2621cb75eea3d52130e35f2b7a2542"
+          }
+        ],
+        "credit": {
+          "label": "Data provided by CoinGecko",
+          "url": "https://www.coingecko.com/en/api/",
+          "onchainLabel": "Powered by GeckoTerminal",
+          "onchainUrl": "https://www.geckoterminal.com/"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-12-02T05:22:30.354Z",
+  "pass": true,
+  "scannedTextFiles": 77,
+  "secretPatternMatches": 0,
+  "manifestVersion": 3,
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "defaultNetworkHosts": [
+    "https://api.geckoterminal.com/*",
+    "https://api.mainnet-beta.solana.com/*",
+    "https://moltnode.ag/*",
+    "https://pro-api.coingecko.com/*"
+  ],
+  "optionalHostCapability": "An exact HTTPS RPC origin is requested only when the user saves a custom endpoint.",
+  "remoteExecutableCode": false,
+  "rpcMethods": [
+    "getAccountInfo",
+    "getTokenLargestAccounts",
+    "getTokenSupply"
+  ],
+  "productionNpmDependencies": 0,
+  "scope": "App-owned source, built executable assets, captured response JSON, documentation and JSON evidence. Tarballs are independently checked against npm lock integrity. Pattern screening does not prove absence of every possible secret."
+}

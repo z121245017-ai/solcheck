@@ -1,0 +1,18 @@
+SolCheck — third-party notices
+
+SolCheck application code is distributed under the MIT License in LICENSE.
+
+Data provided by CoinGecko
+https://www.coingecko.com/en/api/
+Powered by GeckoTerminal
+https://www.geckoterminal.com/
+Source attribution guidance: https://brand.coingecko.com/resources/attribution-guide
+CoinGecko and GeckoTerminal names and market-data outputs belong to their respective owners. Provider terms apply to captured API outputs, including the frozen demonstration responses. The application license covers SolCheck's original software.
+
+Solana mainnet RPC provides public ledger observations. https://solana.com/developers/docs/rpc
+MoltNode by Chord provides the keyless Solana RPC used for token accounts, supply and fallback mint reads. https://moltnode.ag/solana
+Sample token names and tickers belong to their respective projects. No endorsement is implied.
+
+DM Sans variable Latin font, copyright 2014 The DM Sans Project Authors. Distributed under SIL Open Font License 1.1, reproduced in web/assets/DM-Sans-LICENSE.txt and extension/assets/DM-Sans-LICENSE.txt. Fontsource package @fontsource-variable/dm-sans 5.3.0 provides the packaged font.
+
+Build and verification tools include Vitest 4.1.12 (MIT) and playwright-core 1.65.2 (Apache-2.0). The offline inventory records each exact version, registry tarball, license metadata and integrity hash. Each original archive retains its own license and notices. The distributed product uses native browser APIs and has zero npm runtime dependencies. Chromium and FFmpeg were host tools used to record the demo. Their executables are not part of this archive.

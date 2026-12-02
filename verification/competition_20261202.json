@@ -1,0 +1,61 @@
+{
+  "title": "Long Tail: Consumer Apps with Coingecko Data",
+  "slug": "long-tail-consumer-apps-with-coingecko-data",
+  "deadline": "2026-12-15T23:59:59.000Z",
+  "eligibility": [
+    {
+      "type": "link",
+      "order": 1,
+      "optional": false,
+      "question": "Public GitHub repository"
+    },
+    {
+      "type": "link",
+      "order": 2,
+      "optional": false,
+      "question": "Demo video, up to 3 minutes (YouTube, Loom or X), viewable by anyone with the link"
+    },
+    {
+      "type": "text",
+      "order": 3,
+      "optional": false,
+      "question": "Project name and one-line pitch"
+    },
+    {
+      "type": "text",
+      "order": 4,
+      "optional": false,
+      "question": "What role does Coingecko API play in your project?"
+    },
+    {
+      "type": "text",
+      "order": 5,
+      "optional": false,
+      "question": "How does your project use Solana?"
+    },
+    {
+      "type": "text",
+      "order": 6,
+      "optional": false,
+      "question": "Team members' X handles"
+    },
+    {
+      "type": "text",
+      "order": 7,
+      "optional": true,
+      "question": "Any feedback on building with Coingecko API?"
+    }
+  ],
+  "token": "USDC",
+  "rewards": {
+    "1": 8988,
+    "2": 7988,
+    "3": 7238,
+    "4": 1548,
+    "5": 1548
+  },
+  "type": "hackathon",
+  "agentAccess": "HUMAN_ONLY",
+  "source": "https://superteam.fun/earn/listing/long-tail-consumer-apps-with-coingecko-data",
+  "checkedAt": "2026-12-02T04:21:55.163168+00:00"
+}

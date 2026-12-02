@@ -1,0 +1,80 @@
+{
+  "recordedAt": "2026-12-02T05:16:46.937Z",
+  "method": "Timed frames from live headless Chromium and the native Chrome action target, real clipboard paste, SHA verification and actual downloads; captions burned into pixels.",
+  "events": [
+    {
+      "seconds": 0,
+      "caption": "Before a swap, check the exact Solana token address. No wallet connection is needed."
+    },
+    {
+      "seconds": 7.05,
+      "caption": "Snapshot mode replays six real captures. The same checks also run live."
+    },
+    {
+      "seconds": 12.05,
+      "caption": "Paste the CLAUDIA mint and press Check. All five observed signals were clear at this time."
+    },
+    {
+      "seconds": 20.03,
+      "caption": "Ten indexed holders held about one fifth of supply. Pool and exchange accounts can be included."
+    },
+    {
+      "seconds": 27.04,
+      "caption": "The Solana mainnet response shows both mint and freeze authority disabled. The RPC slot is visible."
+    },
+    {
+      "seconds": 36.01,
+      "caption": "See the pool age, depth and the estimated impact of a $100 or $1,000 swap."
+    },
+    {
+      "seconds": 43.06,
+      "caption": "Now paste the BUFFETT mint. AVOID appears because its deepest observed pool was under a day old."
+    },
+    {
+      "seconds": 52.04,
+      "caption": "The pool address and creation time explain the warning. Follow the source to check it yourself."
+    },
+    {
+      "seconds": 59.05,
+      "caption": "Even a familiar name can trigger a warning. USDC retained mint and freeze powers under this rubric."
+    },
+    {
+      "seconds": 66.07,
+      "caption": "The archived RPC body can be inspected and verified against its SHA-256 fingerprint."
+    },
+    {
+      "seconds": 74.13,
+      "caption": "Export the report as a PNG. The image includes its date, fingerprint and CoinGecko credit."
+    },
+    {
+      "seconds": 81.07,
+      "caption": "JSON and Markdown carry the same evidence. Data provided by CoinGecko. Powered by GeckoTerminal."
+    },
+    {
+      "seconds": 88.5,
+      "caption": "This is the installed Chrome action at 400 by 600 pixels. The same five checks fit inside the popup."
+    },
+    {
+      "seconds": 95,
+      "caption": "One click opens the frozen BUFFETT warning. The source credit remains visible in the extension."
+    }
+  ],
+  "ffprobe": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuvj420p",
+        "r_frame_rate": "24/1",
+        "side_data_list": [
+          {}
+        ]
+      }
+    ],
+    "format": {
+      "duration": "102.000000",
+      "size": "2279525"
+    }
+  }
+}

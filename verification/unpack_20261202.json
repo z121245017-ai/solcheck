@@ -1,0 +1,74 @@
+{
+  "archive": "candidate.zip",
+  "archiveSha256": "e4a38408e9a4cf05da5bb7bdbd5bf5a1ff61e3e8b24deea288557d9373b8d226",
+  "startedAt": "2026-12-02T05:21:44+00:00",
+  "steps": [
+    {
+      "name": "Install locked tarballs offline",
+      "exitCode": 0,
+      "output": "added 47 packages in 410ms"
+    },
+    {
+      "name": "All Vitest cases",
+      "exitCode": 0,
+      "output": "> solcheck-pre-swap@1.0.1 test\n> vitest run --reporter=json --outputFile=.work/unpack-tests.json\n\nJSON report written to /private/var/folders/k7/qk5n6m5d4s54fdzb66949zsc0000gn/T/SolCheck-unpack-rkpvmyw1/.work/unpack-tests.json"
+    },
+    {
+      "name": "Build unpacked Chrome extension",
+      "exitCode": 0,
+      "output": "> solcheck-pre-swap@1.0.1 build:extension\n> node scripts/build.mjs extension\n\nextension: 6 verified reports, archive 514d6971fc866c782650629c31e370b199e6916e22b8bfd7690ae3168c771c49"
+    },
+    {
+      "name": "Build static web app",
+      "exitCode": 0,
+      "output": "> solcheck-pre-swap@1.0.1 build:web\n> node scripts/build.mjs web\n\nweb: 6 verified reports, archive 514d6971fc866c782650629c31e370b199e6916e22b8bfd7690ae3168c771c49"
+    },
+    {
+      "name": "Verify public live field evidence and independent official balances",
+      "exitCode": 0,
+      "output": "Web 795/2482/2664 ms on-chain, on-chain, on-chain 85.7024\nNative Chrome action 778/1731/1731 ms on-chain, on-chain, on-chain 85.7024\nOfficial mint and ten nominated token accounts in one bank, slot 476446514 share 85.7024%"
+    },
+    {
+      "name": "npm audit full",
+      "exitCode": 0,
+      "output": "{\n  \"auditReportVersion\": 2,\n  \"vulnerabilities\": {},\n  \"metadata\": {\n    \"vulnerabilities\": {\n      \"info\": 0,\n      \"low\": 0,\n      \"moderate\": 0,\n      \"high\": 0,\n      \"critical\": 0,\n      \"total\": 0\n    },\n    \"dependencies\": {\n      \"prod\": 1,\n      \"dev\": 73,\n      \"optional\": 29,\n      \"peer\": 0,\n      \"peerOptional\": 0,\n      \"total\": 73\n    }\n  }\n}"
+    },
+    {
+      "name": "npm audit production",
+      "exitCode": 0,
+      "output": "{\n  \"auditReportVersion\": 2,\n  \"vulnerabilities\": {},\n  \"metadata\": {\n    \"vulnerabilities\": {\n      \"info\": 0,\n      \"low\": 0,\n      \"moderate\": 0,\n      \"high\": 0,\n      \"critical\": 0,\n      \"total\": 0\n    },\n    \"dependencies\": {\n      \"prod\": 1,\n      \"dev\": 73,\n      \"optional\": 29,\n      \"peer\": 0,\n      \"peerOptional\": 0,\n      \"total\": 73\n    }\n  }\n}"
+    },
+    {
+      "name": "Privacy and manifest",
+      "exitCode": 0,
+      "output": "> solcheck-pre-swap@1.0.1 qa:privacy\n> node scripts/privacy.mjs\n\nPrivacy/manifest checks passed for 76 text files; three read-only RPC methods."
+    }
+  ],
+  "emptyDirectoryBeforeExtraction": true,
+  "checkedFiles": 156,
+  "registry": "https://registry.npmjs.org",
+  "node": "v24.14.1",
+  "npm": "11.11.0",
+  "passedTests": 94,
+  "rebuiltPayloadsByteIdentical": true,
+  "archivedLiveFieldsRecomputed": true,
+  "fullAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "productionAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "tinypoolInstalled": false,
+  "finishedAt": "2026-12-02T05:21:48+00:00",
+  "outcome": "passed"
+}
