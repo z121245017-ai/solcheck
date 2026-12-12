@@ -2,9 +2,11 @@
 
 Paste a Solana token address to see who controls it, how easily it trades, who holds it, whether people are selling, and whether the exact address has an established market. One shared engine powers an installable Chrome MV3 action and a static web app.
 
-**Try it in under a minute.** Run `npm start` from the unpacked project with Node 24. Open <http://127.0.0.1:4173> and select **CLAUDIA**, then **BUFFETT**. Both examples replay dated data. Switch to **Live** to check a mint against current public sources. No wallet, payment, sign-in or API key is needed.
+**Try it in under a minute.** Run `npm start` from the project with Node 24. Open <http://127.0.0.1:4173> and select **CLAUDIA**, then **BUFFETT**. Both examples replay dated data. Switch to **Live** to check a mint against current public sources. No wallet, payment, sign-in or API key is needed.
 
 [Data provided by CoinGecko](https://www.coingecko.com/en/api/) · [Powered by GeckoTerminal](https://www.geckoterminal.com/) · [Official Track 3 listing](https://superteam.fun/earn/listing/long-tail-consumer-apps-with-coingecko-data)
+
+Open [the young-pool replay](http://127.0.0.1:4173/?sample=BUFFETT) after starting the local server. Each of the six snapshot buttons works without a key. Copy or download either JSON or Markdown directly from the report.
 
 ## Run locally and load Chrome
 
@@ -109,14 +111,14 @@ SolCheck was built independently from scratch on **2 Dec 2026** for the Long Tai
 Node 24 and npm are required for source tests and builds. The delivered web and extension directories work without installing dependencies.
 
 ```sh
-node scripts/install-offline.mjs
+npm ci --ignore-scripts --no-audit --no-fund --cache .work/npm-cache
 npm test
 npm run build:extension
 npm run build:web
 npm start
 ```
 
-The offline package contains original registry tarballs with lockfile integrity checks. macOS arm64 is the unpack-and-rerun acceptance host. The inventory also includes macOS x64, Linux x64/glibc and Windows x64 optional binaries. Online installation uses `npm ci --ignore-scripts`. Known-advisory checks require network access to npm.
+The Git checkout uses the lockfile. With a populated cache, add `--offline` to the install command. Separately prepared offline packages include registry tarballs and use `node scripts/install-offline.mjs`. macOS arm64 is the unpack-and-rerun acceptance host. The inventory also includes macOS x64, Linux x64/glibc and Windows x64 optional binaries. Online installation uses `npm ci --ignore-scripts`. Known-advisory checks require network access to npm.
 
 ```sh
 npm audit
@@ -126,7 +128,7 @@ CHROMIUM_PATH="/path/to/chrome-for-testing" npm run qa:browser
 CHROMIUM_PATH="/path/to/chrome-for-testing" npm run demo
 ```
 
-Run `node scripts/verify-live.mjs` to verify the packed live exports and official balance cross-check offline. For a new keyless check on both surfaces, run `node scripts/live-smoke.mjs` with the same Chrome for Testing executable. Its new files go under `.work/live-<timestamp>/`. Public input bodies up to 128 KiB are eligible for inclusion in a live export. A supplied custom RPC is identified by its method and an anonymized endpoint label. Its URL and response body stay out of the export.
+Run `node scripts/verify-live.mjs` in a clone containing revision `a7aa77e` to verify the original live exports, captured runtime files and official balance cross-check offline. Use `npm run check` for the current bundles. For a new keyless check on both surfaces, run `node scripts/live-smoke.mjs` with the same Chrome for Testing executable. Its new files go under `.work/live-<timestamp>/`. Public input bodies up to 128 KiB are eligible for inclusion in a live export. A supplied custom RPC is identified by its method and an anonymized endpoint label. Its URL and response body stay out of the export.
 
 The browser checks use a temporary private Chromium profile, a loopback server and the unpacked production extension. The recording needs local FFmpeg and ffprobe. Browser QA checks the actual action target, four web viewports, downloads, copy and signed-by-hash source inspection. The OS toolbar click that grants temporary tab access is distinct from Chrome's programmatic popup opener. The parser and pair-resolution tests cover the supported routes; the programmatic popup also tests the missing-grant path. [QA evidence](verification/qa_20261202.json) · [Independent live browser receipts](verification/public_live_browser_20261202.json) · [Test results](verification/vitest_20261202.json) · [Third-party notices](NOTICE)
 

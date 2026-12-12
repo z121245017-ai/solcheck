@@ -1,8 +1,10 @@
 import {isMintAddress,fromDexUrl,rpcUrl} from './core/address.mjs'
 import {resolvePool,RPC,hexDigest,builtInRpcOrigin} from './core/sources.mjs'
-import {markdown,usd} from './core/report.mjs'
+import {usd} from './core/report.mjs'
 import {linkedCard} from './png-metadata.mjs'
-import {download,png,exportData} from './export.mjs'
+import {download,png,exportData,reportText} from './export.mjs'
+import {archiveName,loadSnapshots} from './core/replay.mjs'
+import {archiveSha256,reportSha256} from './data/fingerprints.mjs'
 
 const $=id=>document.getElementById(id)
 const ext=Boolean(globalThis.chrome?.runtime?.id)
@@ -12,6 +14,16 @@ const storageName='solcheck.settings.v1'
 const defaults={key:'',rpc:RPC}
 let settings={...defaults}, library=[], mode='live', current=null, generation=0, previewUrl=null
 let archivePromise=null, cancelLive=null
+const scenarios={
+  CLAUDIA:'All clear', Bonk:'Top 10 > 33%', BUFFETT:'New pool',
+  USDC:'Controls', JUP:'Top 10 > 50%', SOL:'Zero supply'
+}
+const compactUSD=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',notation:'compact',maximumFractionDigits:1})
+async function readLocal(file) {
+  const response=await fetch('./data/'+file,{cache:'no-store',credentials:'omit',redirect:'error'})
+  if(!response.ok) throw Error('Snapshot unavailable.')
+  return response.text()
+}
 function stopLive(){cancelLive?.();cancelLive=null}
 function checkInWorker(mint,onProgress) {
   return new Promise((ok,fail)=>{
@@ -46,7 +58,7 @@ if(ext) {
 }
 const short=m=>m.slice(0,5)+'…'+m.slice(-5)
 const display=v=>v===null || v===undefined ? 'unavailable' : String(v)
-const percent=v=>v===null || v===undefined?'unavailable':Number(v).toFixed(2)+'%'
+const percent=v=>v===null || !Number.isFinite(Number(v))?'unavailable':Number(v).toFixed(2)+'%'
 function modeTo(which) {
   mode=which
   $('live-mode').setAttribute('aria-pressed',which==='live')
@@ -118,7 +130,7 @@ function renderEvidence(report) {
     const button=el('button','Verify and view raw response','quiet'), raw=el('pre')
     button.type='button';button.addEventListener('click',async()=>{
       try {
-        archivePromise ||= fetch('./data/solana_snapshot_20261202.json').then(r=>{if(!r.ok) throw Error('Archive unavailable');return r.text()})
+        archivePromise ||= readLocal(archiveName)
         const text=await archivePromise
         if(await hexDigest(text)!==report.archiveSha256) throw Error('Archive fingerprint differs.')
         const rec=JSON.parse(text).tokens.find(a=>a.mint===f.mint).receipts[select.value]
@@ -135,7 +147,11 @@ function render(report,pending=false) {
   $('report').dataset.stage=report.liveStatus || 'snapshot'
   $('signal').dataset.state=report.verdict
   $('verdict').textContent=report.verdict
-  $('origin').textContent=report.mode
+  $('origin').textContent=report.archiveSha256 ? 'Frozen snapshot · '+(scenarios[report.facts.symbol] ?? report.verdict) : report.mode
+  $('depth').textContent=report.facts.reserve===null?'—':compactUSD.format(report.facts.reserve)
+  $('holders').textContent=report.facts.top ? percent(report.facts.top.pct) : '—'
+  $('sales').textContent=report.facts.hour.share===null?'—':percent(report.facts.hour.share)
+  $('pass-count').textContent=report.cards.filter(c=>c.status==='CLEAR').length+' of 5 clear'
   $('symbol').textContent=report.facts.symbol
   $('asset-name').textContent=report.facts.name.toLowerCase()===report.facts.symbol.toLowerCase()?short(report.facts.mint):report.facts.name
   $('summary').textContent=report.summary
@@ -150,11 +166,16 @@ function render(report,pending=false) {
     const copy=el('div');copy.append(el('h4',c.title),el('p',c.answer));li.append(mark,copy);return li
   }))
   $('export-status').textContent=''
-  for(const id of ['copy','md','json','png']) $(id).disabled=pending
+  for(const button of document.querySelectorAll('.actions button')) button.disabled=pending
   for(const b of $('examples').children) b.setAttribute('aria-pressed',String(report.mode==='Frozen snapshot' && b.dataset.mint===report.facts.mint))
   if($('evidence').open) renderEvidence(report)
 }
 $('evidence').addEventListener('toggle',()=>{if($('evidence').open && current) renderEvidence(current)})
+function clearReport() {
+  current=null
+  $('report').hidden=true
+  for(const button of $('examples').children) button.setAttribute('aria-pressed','false')
+}
 function saved(report) {
   generation++;stopLive();modeTo('saved');$('mint').value=report.facts.mint
   say('');render(report)
@@ -162,28 +183,30 @@ function saved(report) {
 async function submit() {
   const request=++generation, mint=$('mint').value
   stopLive()
-  if(!isMintAddress(mint)) { $('report').hidden=true;say('Enter a valid 32-byte Solana mint. Remove spaces and check for look-alike characters.');return }
+  if(!isMintAddress(mint)) { clearReport();say('Enter a valid 32-byte Solana mint. Remove spaces and check for look-alike characters.');return }
   if(mode==='saved') {
     const report=library.find(r=>r.facts.mint===mint)
     if(report) saved(report)
-    else { $('report').hidden=true;say('This address is outside the frozen sample. Select Live to check it online.') }
+    else { clearReport();say('This address is outside the frozen sample. Select Live to check it online.') }
     return
   }
-  $('report').hidden=true;say('Checking market data and Solana mainnet…')
+  clearReport();say('Checking market data and Solana mainnet…')
   try {
     const report=await checkInWorker(mint,r=>{if(request===generation) render(r,r.liveStatus!=='provisional')})
     if(request===generation) {say('');render(report)}
   } catch(e) { if(request===generation) say(e.message) }
 }
 $('lookup').addEventListener('submit',event=>{event.preventDefault();submit()})
-$('mint').addEventListener('input',()=>{generation++;stopLive();$('report').hidden=true;say('')})
+$('mint').addEventListener('input',()=>{generation++;stopLive();clearReport();say('')})
 for(const [id,value] of [['live-mode','live'],['saved-mode','saved']]) $(id).onclick=()=>{
   if(mode===value) return
   generation++;stopLive();modeTo(value);say('')
-  if(current && (current.mode==='Frozen snapshot')!==(value==='saved')) $('report').hidden=true
+  if(value==='saved' && current?.archiveSha256) saved(current)
+  else clearReport()
 }
 $('from-tab').onclick=async()=>{
   const token=++generation
+  stopLive()
   try {
     const [tab]=await chrome.tabs.query({active:true,currentWindow:true})
     if(!tab?.url) throw Error('Open SolCheck from the browser toolbar on a trading page, or paste its mint.')
@@ -221,18 +244,21 @@ $('reset-settings').onclick=async()=>{
     $('key').value='';$('rpc').value=RPC;$('settings-msg').textContent='Public mode restored. The stored key was removed.'
   } catch(e){$('settings-msg').textContent=e.message}
 }
-for(const kind of ['json','md','png','copy']) $(kind).onclick=async()=>{
+for(const button of document.querySelectorAll('.actions button')) button.onclick=async()=>{
+  const kind=button.dataset.format, copy=button.dataset.action==='copy'
   const report=current;if(!report)return
   try {
-    if(kind==='copy') await navigator.clipboard.writeText(markdown(report))
+    if(copy) await navigator.clipboard.writeText(reportText(report,kind))
     else if(kind==='png') {
       const blob=await png(report), stem=exportData(report,'name');download(blob,stem+'.png')
       $('linked-card').onclick=async()=>download(await linkedCard(blob,report),stem+'.html')
       if(previewUrl) URL.revokeObjectURL(previewUrl)
       previewUrl=URL.createObjectURL(blob);$('png-preview').src=previewUrl;$('preview').showModal()
     } else exportData(report,kind)
-    $('export-status').textContent=kind==='copy'?'Report copied.':'Card exported.'
-  } catch{ $('export-status').textContent='Export unavailable in this browser. Try a different format.' }
+    if(report===current) $('export-status').textContent=(kind==='md'?'Markdown':kind.toUpperCase())+(copy?' copied.':' exported.')
+  } catch {
+    if(report===current) $('export-status').textContent=copy?'Clipboard unavailable. Use Download instead.':'Download unavailable. Try another format.'
+  }
 }
 $('preview-close').onclick=()=>$('preview').close()
 try {
@@ -240,14 +266,31 @@ try {
   if(local) settings={key:typeof local.key==='string'?local.key:'',rpc:rpcUrl(local.rpc || RPC)}
 } catch{settings={...defaults}}
 try {
-  const resp=await fetch('./data/reports.json')
-  if(!resp.ok) throw Error('Saved examples could not be loaded.')
-  library=await resp.json()
-  const order=['CLAUDIA','BUFFETT','Bonk','SOL','JUP','USDC']
+  let storage
+  try { storage=window.sessionStorage } catch {}
+  library=await loadSnapshots({storage,read:readLocal,archiveSha256,reportSha256})
+  const order=Object.keys(scenarios)
   library.sort((a,b)=>order.indexOf(a.facts.symbol)-order.indexOf(b.facts.symbol))
   for(const report of library) {
-    const button=el('button',report.facts.symbol);button.type='button';button.dataset.mint=report.facts.mint;button.title='Open frozen '+report.facts.symbol+' report'
-    button.onclick=()=>saved(report);$('examples').append(button)
+    const {symbol,mint}=report.facts, button=el('button',symbol)
+    button.type='button'
+    button.dataset.mint=mint
+    button.dataset.state=report.verdict
+    button.dataset.scenario=scenarios[symbol]
+    button.title=[symbol,scenarios[symbol],report.verdict,'Offline snapshot'].join(' · ')
+    button.setAttribute('aria-label',button.title)
+    button.onclick=()=>saved(report)
+    $('examples').append(button)
   }
-  if(library.length && !generation) render(library.find(r=>r.facts.symbol==='Bonk') || library[0])
-} catch{say('Saved samples unavailable. Live lookup is ready.')}
+  if(library.length && !generation) {
+    const sample=new URL(location.href).searchParams.get('sample')
+    const preset=library.find(r=>r.facts.symbol.toLowerCase()===sample?.toLowerCase())
+    if(preset || mode==='saved') saved(preset || library[0])
+    else render(library.find(r=>r.facts.symbol==='Bonk') || library[0])
+  }
+} catch {
+  $('saved-mode').disabled=true
+  document.querySelector('.examples').hidden=true
+  modeTo('live')
+  say('Snapshots could not be verified. Reload to retry, or use Live for an online check.')
+}

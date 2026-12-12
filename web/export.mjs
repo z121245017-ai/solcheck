@@ -43,9 +43,14 @@ export async function png(report) {
   const blob=await new Promise((ok,fail)=>canvas.toBlob(b=>b?ok(b):fail(new Error('PNG export unavailable')),'image/png'))
   return creditPng(blob,report)
 }
+export function reportText(report,kind) {
+  if(kind==='json') return JSON.stringify(report,null,2)+'\n'
+  if(kind==='md') return markdown(report)
+  throw Error('Unsupported report format.')
+}
 export function exportData(report,kind) {
   const stem='SolCheck-'+report.facts.symbol.replace(/[^a-zA-Z0-9_.-]/g,'_')+'-'+report.verdict
-  if(kind==='json') download(new Blob([JSON.stringify(report,null,2)+'\n'],{type:'application/json'}),stem+'.json')
-  if(kind==='md') download(new Blob([markdown(report)],{type:'text/markdown;charset=utf-8'}),stem+'.md')
+  if(kind==='json') download(new Blob([reportText(report,kind)],{type:'application/json'}),stem+'.json')
+  if(kind==='md') download(new Blob([reportText(report,kind)],{type:'text/markdown;charset=utf-8'}),stem+'.md')
   return stem
 }

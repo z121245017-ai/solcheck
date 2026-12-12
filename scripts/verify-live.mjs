@@ -2,6 +2,14 @@ import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {readFile} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
+import {execFileSync} from 'node:child_process'
+
+// These captures attest only to the original release. Never rewrite their hashes
+// to claim a later build made the live requests.
+const capturedRevision='a7aa77e5665a1d87b1cf895b3599d5666b494016'
+function capturedFile(file) {
+  return execFileSync('git',['cat-file','blob',capturedRevision+':'+file])
+}
 
 export const mint='2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo'
 export const mainnetGenesis='5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d'
@@ -68,7 +76,8 @@ async function verifyRelease() {
   assert.equal(sha(reference.raw),reference.sha256)
   const official=JSON.parse(reference.raw).result
   assert.equal(official.context.slot,reference.slot)
-  const assetVersion=JSON.parse(await readFile('extension/manifest.json','utf8')).version
+  const assetVersion=JSON.parse(capturedFile('extension/manifest.json')).version
+  console.log('Verifying historical runtime from Git revision',capturedRevision)
   const rankedSets=[]
   for(const run of runs) {
     assert.equal(run.build,assetVersion);assert.equal(run.cleanSettings,true)
@@ -79,7 +88,7 @@ async function verifyRelease() {
     assert.equal(run.report.liveStatus,'complete');assert.deepEqual(run.report.pendingChecks,[])
     assert.ok(run.firstMs<=run.usableMs && run.usableMs<=run.finalMs)
     assert.deepEqual(run.pageErrors,[]);assert.deepEqual(run.browserConsoleErrors,[])
-    for(const [file,hash] of Object.entries(run.runtimeSha256)) assert.equal(sha(await readFile(file)),hash,file)
+    for(const [file,hash] of Object.entries(run.runtimeSha256)) assert.equal(sha(capturedFile(file)),hash,file)
     assert.deepEqual(verifyReport(run.report),run.verification)
     const evidence=run.report.fieldEvidence
     for(const key of ['mintAuthority','freezeAuthority']) {

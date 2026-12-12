@@ -20,7 +20,10 @@
 <div class="field-head"><label for="mint">Token address</label>
 <div class="mode" role="group" aria-label="Data mode"><button type="button" id="live-mode" aria-pressed="true">Live</button><button type="button" id="saved-mode" aria-pressed="false">Snapshot</button></div></div>
 <div class="input-line"><input id="mint" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="alert" placeholder="Paste a Solana mint address"><button class="primary" id="check" type="submit">Check <span aria-hidden="true">↗</span></button></div>
-<div class="examples"><span>Try a snapshot</span><div id="examples"></div></div>
+<div class="examples">
+  <div class="example-head"><strong>Offline snapshots</strong><span>2 Dec 2026 · No key needed</span></div>
+  <div id="examples" role="group" aria-label="Offline snapshots"></div>
+</div>
 <button type="button" class="page-action" id="from-tab" hidden>Use token from current tab</button>
 <p id="alert" class="alert" role="status" aria-live="polite"></p>
 </form></section>
@@ -30,11 +33,29 @@
 <div class="signal-top"><span id="origin"></span><span class="lamps" aria-hidden="true"><i></i><i></i><i></i></span></div>
 <div class="asset-line"><strong id="symbol"></strong><span id="asset-name"></span></div>
 <h2 id="verdict"></h2><p id="summary"></p>
+<dl class="metrics">
+  <div><dt>Pool depth</dt><dd id="depth"></dd></div>
+  <div><dt>Top 10 share</dt><dd id="holders"></dd></div>
+  <div><dt>1h sells</dt><dd id="sales"></dd></div>
+</dl>
 <div class="time"><time id="as-of"></time><span id="progress"></span></div></div>
-<div class="checks"><h3>What we found</h3><ol id="cards"></ol></div>
+<div class="checks"><h3>What we found <span id="pass-count"></span></h3><ol id="cards"></ol></div>
 </div>
 <details id="evidence"><summary>Technical evidence <span>CoinGecko + Solana RPC</span></summary><div id="evidence-body"></div></details>
-<div class="export"><strong>Take your report</strong><div class="actions"><button type="button" id="copy">Copy</button><button type="button" id="png">PNG</button><button type="button" id="json">JSON</button><button type="button" id="md">Markdown</button></div><span id="export-status" role="status"></span></div>
+<div class="export">
+  <div class="actions" role="group" aria-label="Copy report">
+    <strong>Copy</strong>
+    <button type="button" id="copy-json" data-action="copy" data-format="json" aria-label="Copy JSON">JSON</button>
+    <button type="button" id="copy" data-action="copy" data-format="md" aria-label="Copy Markdown">Markdown</button>
+  </div>
+  <div class="actions" role="group" aria-label="Download report">
+    <strong>Download</strong>
+    <button type="button" id="json" data-format="json" aria-label="Download JSON">JSON</button>
+    <button type="button" id="md" data-format="md" aria-label="Download Markdown">Markdown</button>
+    <button type="button" id="png" data-format="png" aria-label="Download PNG">PNG</button>
+  </div>
+  <span id="export-status" role="status"></span>
+</div>
 </section>
 </main>
 <footer class="frame footer"><div><a href="https://www.coingecko.com/en/api/" target="_blank" rel="noopener noreferrer">Data provided by CoinGecko</a><span> · </span><a href="https://www.geckoterminal.com/" target="_blank" rel="noopener noreferrer">Powered by GeckoTerminal</a></div><span>Read-only · No wallet connection</span></footer>

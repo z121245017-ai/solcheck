@@ -9,13 +9,19 @@ const stamp=()=>new Date().toISOString()
 const hash=b=>createHash('sha256').update(b).digest('hex')
 const reports=JSON.parse(await readFile('web/data/reports.json'))
 const find=s=>reports.find(r=>r.facts.symbol===s)
-const out='verification/qa_20261202.json'
-for(const dir of ['verification/screens','docs/screenshots','.work/exports']) await mkdir(dir,{recursive:true})
+const out='.work/qa/browser.json'
+for(const dir of ['.work/qa/screens','.work/qa/screenshots','.work/exports']) await mkdir(dir,{recursive:true})
 const receipts={startedAt:stamp(),viewports:[],actions:{},errors:[],consoleErrors:[]}
 const session=await browserSession()
 const {context,server,extensionOrigin,worker}=session
-const watch=p=>{p.on('pageerror',e=>receipts.errors.push(e.message));p.on('console',m=>{if(m.type()==='error') receipts.consoleErrors.push(m.text())})}
+const watch=p=>{p.on('pageerror',e=>receipts.errors.push(e.message));p.on('console',m=>{if(['error','warning'].includes(m.type())) receipts.consoleErrors.push(m.text())})}
 context.on('page',watch)
+await context.route(/^https?:\/\//,route=>{
+  const url=new URL(route.request().url())
+  if(url.origin===server.url) return route.continue()
+  receipts.errors.push('Unexpected external request to '+url.origin)
+  return route.abort()
+})
 const page=await context.newPage()
 const popup=await context.newPage()
 async function dimensions(p) {
@@ -37,12 +43,12 @@ try {
     if(isPopup){await p.goto(extensionOrigin+'/index.html');await p.locator('#from-tab').waitFor()}
     await select(p,'CLAUDIA')
     const clear=await dimensions(p)
-    await save(p,'verification/screens/'+(isPopup?'popup-':'web-')+width+'x'+height+'.png')
-    if(isPopup) {assert.equal(await p.locator('#verdict').innerText(),'CLEAR');await save(p,'docs/screenshots/popup-clear.png')}
+    await save(p,'.work/qa/screens/'+(isPopup?'popup-':'web-')+width+'x'+height+'.png')
+    if(isPopup) {assert.equal(await p.locator('#verdict').innerText(),'CLEAR');await save(p,'.work/qa/screenshots/popup-clear.png')}
     await select(p,'BUFFETT')
     assert.equal(await p.locator('#verdict').innerText(),'AVOID')
     const avoid=await dimensions(p)
-    if(isPopup) await save(p,'docs/screenshots/popup-avoid.png')
+    if(isPopup) await save(p,'.work/qa/screenshots/popup-avoid.png')
     await p.locator('#evidence summary').click();const evidence=await dimensions(p)
     await p.getByRole('button',{name:'Verify and view raw response'}).click()
     await p.waitForFunction(()=>document.querySelector('#evidence pre').innerText.startsWith('SHA-256 verified'))
@@ -55,7 +61,7 @@ try {
   }
   await page.setViewportSize({width:1440,height:900});await select(page,'CLAUDIA')
   await page.locator('#evidence summary').click();await page.locator('#evidence').scrollIntoViewIfNeeded()
-  await page.locator('#settings-open').click();await save(page,'docs/screenshots/settings-sources.png');await page.locator('#settings-close').click();await page.locator('#evidence summary').click()
+  await page.locator('#settings-open').click();await save(page,'.work/qa/screenshots/settings-sources.png');await page.locator('#settings-close').click();await page.locator('#evidence summary').click()
   await page.evaluate(()=>scrollTo(0,0))
   const durations=[]
   for(const s of ['CLAUDIA','BUFFETT','Bonk','SOL','USDC','JUP']){
@@ -108,7 +114,7 @@ try {
   const board=await context.newPage();await board.setViewportSize({width:1538,height:900})
   await board.setContent('<html><body style="margin:0;display:flex;gap:2px;background:#546452"><img alt="CLEAR"><img alt="AVOID"></body></html>')
   await board.evaluate(([a,b])=>{const imgs=[...document.images];imgs[0].src=a;imgs[1].src=b;return Promise.all(imgs.map(i=>i.decode()))},[left,right].map(x=>'data:image/png;base64,'+x.toString('base64')))
-  await save(board,'docs/screenshots/web-comparison.png');await board.close()
+  await save(board,'.work/qa/screenshots/web-comparison.png');await board.close()
   assert.deepEqual(receipts.errors,[]);assert.deepEqual(receipts.consoleErrors,[])
   receipts.outcome='passed'
 } catch(e) {receipts.outcome='failed';receipts.failure=e.message;throw e}

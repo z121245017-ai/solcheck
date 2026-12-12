@@ -16,32 +16,49 @@ export function isMintAddress(value) {
   return bytes === 32
 }
 
-function candidate(raw, kind = 'mint') {
-  const mint = ({SOL, USDC})[raw] || raw
-  return isMintAddress(mint) ? {kind, address:mint} : null
+function candidate(raw, kind = 'mint', symbols = false) {
+  const address = symbols && raw === 'SOL' ? SOL : symbols && raw === 'USDC' ? USDC : raw
+  return isMintAddress(address) ? {kind,address} : null
 }
 
+// Accept only a complete, unambiguous output on a supported route. Never scan
+// fragments, redirect targets or a suffix of a longer Base58 string.
 export function fromDexUrl(input) {
+  if (typeof input !== 'string' || !/^https:\/\//i.test(input) || /[\s\\]/.test(input)) return null
   let u
   try { u = new URL(input) } catch { return null }
-  if (u.protocol !== 'https:' || u.username || u.password) return null
+  if (u.username || u.password || u.port) return null
   const host = u.hostname.replace(/^www\./,'')
-  const path = u.pathname.split('/').filter(Boolean)
-  const last = path.at(-1)
+  const path = u.pathname.slice(1).replace(/\/$/,'')
+  if (path.includes('//') || /%2f|%5c/i.test(path)) return null
+  const parts = path.split('/')
+  const values = names => names.flatMap(name=>u.searchParams.getAll(name))
+  const unique = (outputs, kind='mint') => {
+    const candidates=outputs.map(o=>candidate(o,kind,kind==='mint'))
+    const first=candidates[0]
+    return first && candidates.every(c=>c?.address===first.address) ? first : null
+  }
   if (['jup.ag','swap.jup.ag'].includes(host)) {
-    if (['tokens','token'].includes(path[0]) && path.length === 2) return candidate(last)
-    if (['swap','ultra'].includes(path[0]) || !path.length) {
-      return candidate(u.searchParams.get('outputMint') || u.searchParams.get('buy') || last?.split('-').at(-1))
+    if (['tokens','token'].includes(parts[0]) && parts.length===2) return candidate(parts[1])
+    if ((path && !['swap','ultra'].includes(parts[0])) || parts.length>2) return null
+    const outputs=values(['outputMint','buy'])
+    if (parts.length===2) {
+      const pair=parts[1].split('-')
+      if (pair.length>2 || (pair.length===2 && !/^[a-zA-Z0-9]{1,44}$/.test(pair[0]))) return null
+      outputs.push(pair.at(-1))
     }
+    return unique(outputs)
   }
   if (['raydium.io','app.raydium.io'].includes(host)) {
-    const output = u.searchParams.get('outputMint') || u.searchParams.get('outputCurrency')
-    if (output) return candidate(output)
-    return candidate(u.searchParams.get('pool_id') || u.searchParams.get('poolId'),'pool')
+    if (!['','swap','liquidity','liquidity/increase','liquidity/decrease','clmm','concentrated'].includes(path)) return null
+    const outputs=values(['outputMint','outputCurrency'])
+    return outputs.length ? unique(outputs) : unique(values(['pool_id','poolId']),'pool')
   }
-  if (host === 'dexscreener.com' && path.length === 2 && path[0] === 'solana') return candidate(last,'pool')
-  if (host === 'birdeye.so' && path.length === 2 && path[0] === 'token' && [null,'solana'].includes(u.searchParams.get('chain'))) return candidate(last)
-  if (host === 'pump.fun' && path.length === 2 && path[0] === 'coin') return candidate(last)
+  if (parts.length !== 2) return null
+  const [route,address]=parts
+  if (host==='dexscreener.com' && route==='solana') return candidate(address,'pool')
+  if (host==='birdeye.so' && route==='token' && values(['chain']).every(v=>v==='solana')) return candidate(address)
+  if (host==='pump.fun' && route==='coin') return candidate(address)
   return null
 }
 export function rpcUrl(value) {

@@ -11,7 +11,7 @@
     {
       "name": "All Vitest cases",
       "exitCode": 0,
-      "output": "> solcheck-pre-swap@1.0.1 test\n> vitest run --reporter=json --outputFile=.work/unpack-tests.json\n\nJSON report written to /private/var/folders/k7/qk5n6m5d4s54fdzb66949zsc0000gn/T/SolCheck-unpack-rkpvmyw1/.work/unpack-tests.json"
+      "output": "> solcheck-pre-swap@1.0.1 test\n> vitest run --reporter=json --outputFile=.work/unpack-tests.json\n\nJSON report written to .work/unpack-tests.json"
     },
     {
       "name": "Build unpacked Chrome extension",

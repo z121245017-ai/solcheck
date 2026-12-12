@@ -25,6 +25,7 @@ def main():
         for name in names:
             p=Path(directory)/name; rel=p.relative_to(root).as_posix()
             if name in ignored or rel in ['SHA256SUMS','verification/final_zip_receipt.json']: continue
+            if rel.startswith('artifacts/') and p.suffix=='.zip': continue
             if p.is_symlink(): raise SystemExit('Unexpected symlink: '+rel)
             if name.startswith('.env') and name!='.env.example': raise SystemExit('Unexpected local settings file')
             files.append(rel)
@@ -34,5 +35,5 @@ def main():
     target.parent.mkdir(parents=True,exist_ok=True)
     with ZipFile(target,'x',compression=ZIP_DEFLATED,compresslevel=5) as archive:
         for name in files+['SHA256SUMS']: archive.write(root/name,name)
-    print(str(target),target.stat().st_size,'bytes',len(files),'payload files',sha(target))
+    print(target.name,target.stat().st_size,'bytes',len(files),'payload files',sha(target))
 if __name__=='__main__': main()

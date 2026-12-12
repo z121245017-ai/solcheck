@@ -1,4 +1,4 @@
-import {facts} from './metrics.mjs'
+import {facts,exceedsShare} from './metrics.mjs'
 export const CREDIT = {label:'Data provided by CoinGecko',url:'https://www.coingecko.com/en/api/',onchainLabel:'Powered by GeckoTerminal',onchainUrl:'https://www.geckoterminal.com/'}
 const fmt = new Intl.NumberFormat('en-US',{maximumFractionDigits:1})
 export const usd = v => v === null ? 'unavailable' : '$'+fmt.format(v)
@@ -34,7 +34,7 @@ function holders(f) {
   const isRpc=h.basis==='RPC token accounts'
   const group=isRpc ? 'largest token accounts' : 'largest indexed holders'
   const many=h.count ?? 10
-  const threshold = x => h.numerator ? BigInt(h.numerator)*100n > BigInt(x)*BigInt(h.denominator) : Number(h.pct)>x
+  const threshold = x => exceedsShare(h,x)
   return card('holders',title,threshold(50)?'AVOID':threshold(33)?'CAUTION':'CLEAR',
     'The '+many+' '+group+' hold '+pct(h.pct)+' of supply. Exchange and pool accounts can be included.')
 }

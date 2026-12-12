@@ -15,7 +15,11 @@
     "start": "node scripts/serve.mjs",
     "qa:browser": "node scripts/browser-qa.mjs",
     "qa:privacy": "node scripts/privacy.mjs",
-    "demo": "node scripts/demo.mjs"
+    "demo": "node scripts/demo.mjs",
+    "check": "node scripts/check.mjs && npm run qa:privacy",
+    "package:mv3": "python3 scripts/package_mv3.py",
+    "verify:mv3": "python3 scripts/package_mv3.py --verify",
+    "qa:offline": "node scripts/offline-qa.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/dm-sans": "5.3.0",

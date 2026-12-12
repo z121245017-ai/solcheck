@@ -14,9 +14,9 @@ async function binary() {
   for(const c of candidates.filter(Boolean)){try{await access(c);return c}catch{}}
   throw Error('Set CHROMIUM_PATH to a Chromium or Chrome for Testing executable with unpacked extension support.')
 }
-export async function browserSession(viewport={width:1440,height:900}, extra={}) {
+export async function browserSession(viewport={width:1440,height:900}, extra={}, extension='extension') {
   await mkdir('.work',{recursive:true})
-  const profile=await mkdtemp(resolve('.work/chrome-')), exe=await binary(), path=resolve('extension'), server=await serve()
+  const profile=await mkdtemp(resolve('.work/chrome-')), exe=await binary(), path=resolve(extension), server=await serve()
   let context
   try {
     context=await chromium.launchPersistentContext(profile,{executablePath:exe,headless:true,viewport,acceptDownloads:true,

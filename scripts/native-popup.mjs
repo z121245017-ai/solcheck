@@ -25,8 +25,8 @@ export async function openNativePopup(context,worker,extensionPage) {
     if(event.sessionId!==sessionId)return
     const message=JSON.parse(event.message),p=message.params
     if(message.method==='Runtime.exceptionThrown')diagnostics.pageErrors.push(p.exceptionDetails.exception?.description ?? p.exceptionDetails.text)
-    if(message.method==='Runtime.consoleAPICalled' && p.type==='error')diagnostics.browserConsoleErrors.push(p.args.map(x=>x.value ?? x.description).join(' '))
-    if(message.method==='Log.entryAdded' && p.entry.level==='error')diagnostics.browserConsoleErrors.push(p.entry.text)
+    if(message.method==='Runtime.consoleAPICalled' && ['error','warning'].includes(p.type))diagnostics.browserConsoleErrors.push(p.args.map(x=>x.value ?? x.description).join(' '))
+    if(message.method==='Log.entryAdded' && ['error','warning'].includes(p.entry.level))diagnostics.browserConsoleErrors.push(p.entry.text)
   })
   await call('Runtime.enable');await call('Log.enable')
   const evaluate=async expression=>{
@@ -50,9 +50,10 @@ export async function inspectPopup(context,worker,extensionPage) {
       const got=await evaluate('({width:innerWidth,height:innerHeight,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth,document.body.scrollWidth-document.body.clientWidth),verdict:document.querySelector("#verdict").textContent,creditVisible:document.querySelector(".mast .network").getBoundingClientRect().bottom<=innerHeight,lastCardBottom:document.querySelector("#cards li:last-child").getBoundingClientRect().bottom})')
       assert.equal(got.width,400);assert.equal(got.height,600);assert.equal(got.overflow,0);assert.equal(got.verdict,state);assert.ok(got.creditVisible);assert.ok(got.lastCardBottom<=600)
       const bytes=await view.capture();assert.equal(bytes.readUInt32BE(16),400);assert.equal(bytes.readUInt32BE(20),600)
-      await writeFile('docs/screenshots/popup-'+name+'.png',bytes);states.push(got)
+      await writeFile('.work/qa/screenshots/popup-'+name+'.png',bytes);states.push(got)
     }
     const nativeTab=await evaluate('(async()=>{document.querySelector("#from-tab").click();await new Promise(r=>setTimeout(r,180));return {mint:document.querySelector("#mint").value,message:document.querySelector("#alert").textContent}})()')
+    assert.deepEqual(view.diagnostics,{pageErrors:[],browserConsoleErrors:[]})
     return {contextType:'POPUP',transport:'Chrome action.openPopup + native DevTools target',states,currentTabWithoutToolbarGesture:nativeTab}
   }finally{await view.close()}
 }
