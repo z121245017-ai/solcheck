@@ -1,5 +1,5 @@
 import {isMintAddress,PROGRAMS,rpcUrl} from './address.mjs'
-import {choosePool} from './metrics.mjs'
+import {choosePool,number,rawAmount,tokenAttributes} from './metrics.mjs'
 import {makeReport} from './report.mjs'
 
 export const GT='https://api.geckoterminal.com/api/v2/networks/solana'
@@ -20,10 +20,9 @@ function validRpcRead(method,result) {
       && v.data.parsed.info!==null && typeof v.data.parsed.info==='object')
   }
   if (method==='getTokenLargestAccounts') {
-    return Array.isArray(v) && v.every(row=>row && isMintAddress(row.address) && typeof row.amount==='string'
-      && /^\d+$/.test(row.amount) && Number.isInteger(row.decimals) && row.decimals>=0 && row.decimals<=255)
+    return Array.isArray(v) && v.every(row=>row && isMintAddress(row.address) && rawAmount(row.amount) && Number.isInteger(row.decimals) && row.decimals>=0 && row.decimals<=255)
   }
-  return typeof v?.amount==='string' && /^\d+$/.test(v.amount) && Number.isInteger(v.decimals) && v.decimals>=0 && v.decimals<=255
+  return rawAmount(v?.amount) && Number.isInteger(v.decimals) && v.decimals>=0 && v.decimals<=255
 }
 export const hexDigest=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))),b=>b.toString(16).padStart(2,'0')).join('')
 const metadata=(key,provider,endpoint)=>({key,provider,endpoint,at:new Date().toISOString(),ok:false,status:null})
@@ -32,14 +31,24 @@ export function decodeReceipt(record,raw,status,hash) {
   if (status!==200) return {...result,detail:status?'HTTP '+status:'No response'}
   let parsed
   try { parsed=JSON.parse(raw) } catch { return {...result,detail:'Unreadable JSON'} }
-  if (parsed?.error) return {...result,detail:'Provider error '+String(parsed.error.code ?? 'unknown').slice(0,16)}
-  if (!parsed || (record.provider==='Solana RPC' && !Object.hasOwn(parsed,'result'))) return {...result,detail:'Unexpected response'}
+  if (parsed?.error) {
+    const code=Number.isSafeInteger(parsed.error.code) ? parsed.error.code : 'unknown'
+    return {...result,detail:'Provider error '+code}
+  }
+  if (!parsed || typeof parsed!=='object' || Array.isArray(parsed) || (record.provider==='Solana RPC' && !Object.hasOwn(parsed,'result'))) return {...result,detail:'Unexpected response'}
   return {...result,ok:true,data:parsed}
 }
 export function fromCapture(key,rec) {
   const provider=rec.method==='POST'?'Solana RPC':'GeckoTerminal'
   return decodeReceipt({...metadata(key,provider,rec.method==='POST'?rec.url+' · '+rec.request.method:rec.url),at:rec.at},
     rec.raw,rec.http ?? null,rec.sha256 ?? null)
+}
+
+function validMarketRead(key,body,mint) {
+  if (key==='price') return number(body[mint]?.usd)!==null
+  if (key==='pools' || key==='trades') return Array.isArray(body.data)
+  if (key==='pair') return isMintAddress(body.data?.attributes?.address)
+  return tokenAttributes(body.data,mint)!==null
 }
 
 async function obtain(key,provider,url,settings,deadline,body=null,credential='') {
@@ -56,6 +65,9 @@ async function obtain(key,provider,url,settings,deadline,body=null,credential=''
       credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'no-store'})
     const raw=await response.text()
     const receipt=decodeReceipt({...stamp,at:new Date().toISOString()},raw,response.status,await hexDigest(raw))
+    if (!body && receipt.ok && !validMarketRead(key,receipt.data,settings.mint)) {
+      return {...stamp,at:receipt.at,status:response.status,sha256:receipt.sha256,detail:'Unexpected market data'}
+    }
     if (body && receipt.ok && (receipt.data.jsonrpc!=='2.0' || receipt.data.id!==body.id || !validRpcRead(body.method,receipt.data.result))) {
       return {...stamp,at:receipt.at,status:response.status,sha256:receipt.sha256,detail:'Invalid RPC envelope, result or slot'}
     }
@@ -74,7 +86,7 @@ export async function liveCheck(mint,settings={}) {
   const endpoint=normalized===rpcUrl(RPC)?RPC:normalized, started=Date.now()
   const budget=settings.budgetMs ?? 2650, deadline=started+budget
   const rpcDeadline=started+(settings.rpcBudgetMs ?? settings.budgetMs ?? 7200)
-  const key=settings.key || '', records={}
+  const key=typeof settings.key==='string' ? settings.key.trim() : '', records={}
   async function rpc(name,method,params) {
     const body={jsonrpc:'2.0',id:1,method,params}
     const read=(url,ms)=>obtain(name,'Solana RPC',url,{...settings,perRequestMs:ms},rpcDeadline,body)
@@ -87,7 +99,7 @@ export async function liveCheck(mint,settings={}) {
     const alternate=await read(HOLDERS_RPC,remaining)
     return {...alternate,attempts:[official]}
   }
-  const get=(name,url,pro=false)=>obtain(name,pro?'CoinGecko Analyst':'GeckoTerminal',url,settings,deadline,null,pro?key:'')
+  const get=(name,url,pro=false)=>obtain(name,pro?'CoinGecko Analyst':'GeckoTerminal',url,{...settings,mint},deadline,null,pro?key:'')
   async function market(name,path) {
     if (!key) return get(name,GT+path)
     const first=await get(name,PRO+'/onchain/networks/solana'+path,true)
@@ -108,7 +120,7 @@ export async function liveCheck(mint,settings={}) {
   }
   promises.trades=promises.pools.then(async result=>{
     const p=choosePool(result.data?.data,mint)
-    if (p && isMintAddress(p.attributes.address)) return market('trades','/pools/'+p.attributes.address+'/trades')
+    if (p) return market('trades','/pools/'+p.attributes.address+'/trades')
     return {...metadata('trades','GeckoTerminal',GT+'/pools/{pool}/trades'),detail:'No verified pool address'}
   })
   const pending=Object.entries(promises).map(async ([name,p])=>{ records[name]=await p })
@@ -130,7 +142,8 @@ export async function resolvePool(address,options={}) {
   if (!isMintAddress(address)) throw new Error('Invalid pool address.')
   const r=await obtain('pair','GeckoTerminal',GT+'/pools/'+address,options,Date.now()+1800)
   const row=r.data?.data
-  const mint=row?.relationships?.base_token?.data?.id?.replace(/^solana_/,'')
-  if (row?.attributes?.address!==address || !isMintAddress(mint)) throw new Error('Could not verify this pool’s base token. Paste the token mint instead.')
+  const id=row?.relationships?.base_token?.data?.id
+  const mint=typeof id==='string' && id.startsWith('solana_') ? id.slice(7) : null
+  if (row?.attributes?.address!==address || (row.id!==undefined && row.id!=='solana_'+address) || !isMintAddress(mint)) throw new Error('Could not verify this pool’s base token. Paste the token mint instead.')
   return mint
 }
